@@ -255,6 +255,12 @@ def replace_block(content: str, marker: str, replacement: str) -> str:
     return pattern.sub(f"{start}\n{replacement}\n{end}", content, count=1)
 
 
+def featured_asset(item: dict, mode: str) -> str:
+    # Stable PR-specific URL, separate from legacy ranked images in GitHub's image cache.
+    slug = item["repo"].lower().replace("/", "-")
+    return f"featured-{slug}-{item['featured_pr_number']}-v2-{mode}.svg"
+
+
 def render_svgs(rows: list[dict], meta: dict[str, dict], top_repos: list[dict], date: str) -> dict:
     ASSETS.mkdir(parents=True, exist_ok=True)
     counts = collections.Counter(x["repo"] for x in rows)
@@ -333,7 +339,7 @@ def render_svgs(rows: list[dict], meta: dict[str, dict], top_repos: list[dict], 
                 txt(150, 98, "Merged fix", 13, accent, 650),
                 txt(252, 98, pr_label + " in repo", 13, muted, 500),
             ]
-            (ASSETS / f"contrib-{idx}-{mode}.svg").write_text(
+            (ASSETS / featured_asset(item, mode)).write_text(
                 svg(738, 118, p, body, f"{item['repo']} #{item['featured_pr_number']}: {item['description']}"),
                 encoding="utf-8",
             )
@@ -355,8 +361,8 @@ def update_readme(top_repos: list[dict], featured_prs: list[dict], posts: list[d
         alt = esc(f"{item['repo']} #{item['featured_pr_number']}: {item['description']}")
         contrib_lines.append(
             f'<p align="left"><a href="{item["featured_pr_url"]}">'
-            f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-{idx}-dark.svg">'
-            f'<img width="640" align="center" alt="{alt}" src="./assets/contrib-{idx}-light.svg"></picture></a></p>'
+            f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/{featured_asset(item, "dark")}">'
+            f'<img width="640" align="center" alt="{alt}" src="./assets/{featured_asset(item, "light")}"></picture></a></p>'
         )
     content = replace_block(content, "CONTRIBUTIONS", "\n".join(contrib_lines))
 

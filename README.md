@@ -30,10 +30,19 @@ IO LOCO and MC38 manuscripts have been submitted to Preprints.org (252368 and 25
 Selected merged fixes for numerical reliability and scientific computing.
 
 <!-- CONTRIBUTIONS:START -->
-<p align="left"><a href="https://github.com/Lokathor/wide/pull/417"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-1-dark.svg"><img width="640" align="center" alt="Lokathor/wide #417: Correct subnormal logarithms across six SIMD backends." src="./assets/contrib-1-light.svg"></picture></a></p>
-<p align="left"><a href="https://github.com/bitshifter/glam-rs/pull/928"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-2-dark.svg"><img width="640" align="center" alt="bitshifter/glam-rs #928: Prevent overflow and underflow in vector angle calculations." src="./assets/contrib-2-light.svg"></picture></a></p>
-<p align="left"><a href="https://github.com/openevidence/isocline/pull/6"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-3-dark.svg"><img width="640" align="center" alt="openevidence/isocline #6: Exclude saturated rows from residual kurtosis and its reference." src="./assets/contrib-3-light.svg"></picture></a></p>
+<p align="left"><a href="https://github.com/Lokathor/wide/pull/417"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/featured-lokathor-wide-417-v2-dark.svg"><img width="640" align="center" alt="Lokathor/wide #417: Correct subnormal logarithms across six SIMD backends." src="./assets/featured-lokathor-wide-417-v2-light.svg"></picture></a></p>
+<p align="left"><a href="https://github.com/bitshifter/glam-rs/pull/928"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/featured-bitshifter-glam-rs-928-v2-dark.svg"><img width="640" align="center" alt="bitshifter/glam-rs #928: Prevent overflow and underflow in vector angle calculations." src="./assets/featured-bitshifter-glam-rs-928-v2-light.svg"></picture></a></p>
+<p align="left"><a href="https://github.com/openevidence/isocline/pull/6"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/featured-openevidence-isocline-6-v2-dark.svg"><img width="640" align="center" alt="openevidence/isocline #6: Exclude saturated rows from residual kurtosis and its reference." src="./assets/featured-openevidence-isocline-6-v2-light.svg"></picture></a></p>
 <!-- CONTRIBUTIONS:END -->
+
+Selected additional merged numerical fixes:
+
+- **[wide #415](https://github.com/Lokathor/wide/pull/415)** · Prevent premature overflow in sinh and cosh across six SIMD backends.
+- **[glam-rs #926](https://github.com/bitshifter/glam-rs/pull/926)** · Clamp the acos approximation input to prevent spurious NaNs.
+- **[SEPTUM #3](https://github.com/openevidence/septum/pull/3)** · Center moment accumulation to avoid catastrophic cancellation in covariance.
+- **[Cupella #3](https://github.com/openevidence/cupella/pull/3)** · Stabilize MaxLFQ scale pinning with log2sumexp.
+
+In review (open and not merged as of 2026-12-23): [ONNX Runtime #34591](https://github.com/microsoft/onnxruntime/pull/34591) (tanh), [llama.cpp #34819](https://github.com/ggml-org/llama.cpp/pull/34819) (expm1), [Candle #4269](https://github.com/huggingface/candle/pull/4269) (layer normalization), [vLLM #75198](https://github.com/vllm-project/vllm/pull/75198) (NVFP4), [FBGEMM #7088](https://github.com/pytorch/FBGEMM/pull/7088) (BF16).
 
 Most recently merged pull requests (one per repository):
 
@@ -53,6 +62,7 @@ Most recently merged pull requests (one per repository):
 ### Writing
 
 <!-- WRITING:START -->
+- <samp>2026-12-23</samp> · [When the same tumor model isn't the same tumor: a 410,616-cell reproducibility audit](https://birnayt.com/en/posts/mc38-reproducibility-audit/)
 - <samp>2026-12-23</samp> · [Four numerical bugs hiding in fast math and scientific code](https://birnayt.com/en/posts/numerical-edge-cases/)
 - <samp>2026-12-23</samp> · [What a single-gene baseline reveals across 1.5M single cells](https://birnayt.com/en/posts/single-cell-immunotherapy-benchmark/)
 <!-- WRITING:END -->
