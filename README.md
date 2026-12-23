@@ -7,8 +7,7 @@ Software engineer based in Dublin. I build native apps and web systems, contribu
 </p>
 
 <p align="left">
-  <a href="https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stats-blue-dark.svg"><img align="center" width="48%" alt="Public open-source contribution statistics" src="./assets/stats-blue-light.svg"></picture></a>
-  <a href="https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg"><img align="center" width="48%" alt="Primary languages of merged PR repositories" src="./assets/languages-light.svg"></picture></a>
+  <a href="https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stats-blue-dark.svg"><img align="center" height="168" alt="Public open-source contribution statistics" src="./assets/stats-blue-light.svg"></picture></a>&nbsp;&nbsp;<a href="https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg"><img align="center" height="168" alt="Primary languages of merged PR repositories" src="./assets/languages-light.svg"></picture></a>
 </p>
 
 ### Selected work
@@ -18,9 +17,9 @@ Software engineer based in Dublin. I build native apps and web systems, contribu
 
 ### Top contributions
 
-<p align="left"><a href="https://github.com/bitshifter/glam-rs/pull/928"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-1-dark.svg"><img width="100%" alt="glam-rs: stable angle calculations" src="./assets/contrib-1-light.svg"></picture></a></p>
-<p align="left"><a href="https://github.com/Lokathor/wide/pull/415"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-2-dark.svg"><img width="100%" alt="wide: premature SIMD overflow fix" src="./assets/contrib-2-light.svg"></picture></a></p>
-<p align="left"><a href="https://github.com/openevidence/septum/pull/4"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-3-dark.svg"><img width="100%" alt="SEPTUM: memory optimization" src="./assets/contrib-3-light.svg"></picture></a></p>
+<p align="left"><a href="https://github.com/bitshifter/glam-rs/pull/928"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-1-dark.svg"><img width="640" align="center" alt="glam-rs: stable angle calculations" src="./assets/contrib-1-light.svg"></picture></a></p>
+<p align="left"><a href="https://github.com/Lokathor/wide/pull/415"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-2-dark.svg"><img width="640" align="center" alt="wide: premature SIMD overflow fix" src="./assets/contrib-2-light.svg"></picture></a></p>
+<p align="left"><a href="https://github.com/openevidence/septum/pull/4"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-3-dark.svg"><img width="640" align="center" alt="SEPTUM: memory optimization" src="./assets/contrib-3-light.svg"></picture></a></p>
 
 A few changes merged upstream:
 
