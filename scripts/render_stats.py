@@ -1,116 +1,434 @@
-"""Refresh compact, theme-aware public contribution cards using verified GitHub data."""
+"""Automatically sync GitHub profile cards, dynamic top contributions, recent PRs, writing, and JSON feed."""
+from __future__ import annotations
+
 import collections
 import datetime
+import email.utils
 import html
 import json
 import os
 import pathlib
+import re
+import ssl
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
-QUERY = "is:pr is:public is:merged author:birnayt"
-FEATURED = [
-    ("bitshifter/glam-rs", "Linear algebra • stable angle calculations across floating-point scales."),
-    ("Lokathor/wide", "SIMD • fixed premature sinh/cosh overflow across six vector types."),
-    ("openevidence/septum", "Spatial transcriptomics • reduced peak RSS by 59% on a 1.04M-transcript workload."),
-]
+DATA_DIR = ROOT / "data"
+README_PATH = ROOT / "README.md"
+
+GITHUB_USER = "birnayt"
+QUERY = f"is:pr is:public is:merged author:{GITHUB_USER} -user:{GITHUB_USER}"
+FEED_EN_URL = "https://birnayt.com/en/feed.xml"
+TOP_CONTRIBS_COUNT = 3
+RECENT_PRS_COUNT = 6
+MAX_POSTS = 6
+
 PALETTES = {
     "dark": ("#101a29", "#17273a", "#293e58", "#e7f0ff", "#adc1d8", "#80baff", "#263a52"),
     "light": ("#f7faff", "#ffffff", "#dce7f3", "#182d45", "#50657d", "#28629e", "#e1ebf6"),
 }
-COLORS = {"Python":"#3477b5","C++":"#73a8df","C":"#97b6d2","TypeScript":"#446dc9","Rust":"#d39058","JavaScript":"#d3ad53","Other":"#8796a7"}
+COLORS = {
+    "Python": "#3477b5",
+    "C++": "#73a8df",
+    "C": "#97b6d2",
+    "TypeScript": "#446dc9",
+    "Rust": "#d39058",
+    "JavaScript": "#d3ad53",
+    "Swift": "#e07b42",
+    "Go": "#2d9bb8",
+    "Other": "#8796a7",
+}
 
-def get(path, params=None):
+
+def make_ssl_context() -> ssl.SSLContext:
+    ca = "/etc/ssl/cert.pem"
+    if os.path.exists(ca):
+        return ssl.create_default_context(cafile=ca)
+    return ssl.create_default_context()
+
+
+SSL_CTX = make_ssl_context()
+
+
+def http_get(url: str, headers: dict[str, str] | None = None, timeout: int = 20) -> bytes:
+    req = urllib.request.Request(url, headers=headers or {"User-Agent": "birnayt-profile"})
+    with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+        return resp.read()
+
+
+def gh_get(path: str, params: dict | None = None) -> dict:
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         raise RuntimeError("GITHUB_TOKEN required for API-backed refresh")
-    url="https://api.github.com"+path
-    if params: url += "?" + urllib.parse.urlencode(params)
-    req=urllib.request.Request(url, headers={"Authorization":"Bearer "+token,
-        "Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"birnayt-profile"})
-    with urllib.request.urlopen(req,timeout=30) as resp:
-        return json.load(resp)
+    url = "https://api.github.com" + path
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    raw = http_get(
+        url,
+        headers={
+            "Authorization": "Bearer " + token,
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "birnayt-profile",
+        },
+        timeout=30,
+    )
+    return json.loads(raw.decode("utf-8"))
 
-def query():
-    results=[]
-    for page in range(1,11):
-        body=get("/search/issues",{"q":QUERY,"per_page":100,"page":page})
-        if body.get("incomplete_results") or body["total_count"]>1000:
+
+def query_merged_prs() -> list[dict]:
+    results = []
+    for page in range(1, 11):
+        body = gh_get(
+            "/search/issues",
+            {"q": QUERY, "sort": "updated", "order": "desc", "per_page": 100, "page": page},
+        )
+        if body.get("incomplete_results") or body["total_count"] > 1000:
             raise RuntimeError("GitHub search incomplete; preserving last verified snapshot")
-        results.extend({"repo":x["repository_url"].split("/repos/",1)[1],"url":x["html_url"]} for x in body["items"])
-        if len(results)>=body["total_count"]:
-            if len({x["url"] for x in results})!=body["total_count"]:
+        for x in body["items"]:
+            repo = x["repository_url"].split("/repos/", 1)[1]
+            merged_at = (x.get("pull_request") or {}).get("merged_at") or x.get("closed_at") or x.get("updated_at") or ""
+            results.append(
+                {
+                    "repo": repo,
+                    "number": x["number"],
+                    "title": (x.get("title") or "").strip(),
+                    "url": x["html_url"],
+                    "merged_at": merged_at[:10],
+                }
+            )
+        if len(results) >= body["total_count"]:
+            if len({x["url"] for x in results}) != body["total_count"]:
                 raise RuntimeError("Inconsistent pagination; refusing to publish")
             return results
     raise RuntimeError("Search pagination exceeded")
 
-def metadata(rows):
-    out={}
+
+def fetch_repo_metadata(rows: list[dict]) -> dict[str, dict]:
+    out = {}
     for repo in sorted({x["repo"] for x in rows}):
-        body=get("/repos/"+repo)
-        out[repo]={"repo":repo,"language":body.get("language"),"stars":body["stargazers_count"],"forks":body["forks_count"]}
+        body = gh_get("/repos/" + repo)
+        out[repo] = {
+            "repo": repo,
+            "language": body.get("language"),
+            "stars": body.get("stargazers_count", 0),
+            "forks": body.get("forks_count", 0),
+            "description": (body.get("description") or "").strip(),
+            "archived": bool(body.get("archived", False)),
+            "html_url": body.get("html_url") or f"https://github.com/{repo}",
+        }
     return out
 
-def esc(x):
-    return html.escape(str(x),quote=True)
 
-def txt(x,y,value,size,color,weight=400,mono=False):
-    family="ui-monospace, SFMono-Regular, Consolas, monospace" if mono else "system-ui, -apple-system, Segoe UI, sans-serif"
-    return f'<text x="{x}" y="{y}" font-family="{family}" font-size="{size}" fill="{color}" font-weight="{weight}">{esc(value)}</text>'
+def esc(x: object) -> str:
+    return html.escape(str(x), quote=True)
 
-def svg(w,h,p,content,title):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title)}">'
-            f'<title>{esc(title)}</title><rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="12" fill="{p[0]}" stroke="{p[2]}"/>'+ "".join(content)+"</svg>\n")
 
-def compact(n):
-    return f"{n/1000:.1f}k" if n>=1000 else str(n)
+def truncate(text: str, limit: int) -> str:
+    cleaned = re.sub(r"\s+", " ", (text or "").strip())
+    if len(cleaned) <= limit:
+        return cleaned
+    return cleaned[: limit - 1].rstrip(" ,;:-") + "…"
 
-def render(rows,meta):
-    counts=collections.Counter(x["repo"] for x in rows)
-    langs=collections.Counter((meta[x["repo"]].get("language") or "Other") for x in rows)
-    if not rows or len(meta)!=len(counts):
+
+def compact(n: int) -> str:
+    if n >= 1000:
+        return f"{n / 1000:.1f}k"
+    return str(n)
+
+
+def txt(x: int | float, y: int | float, value: object, size: int, color: str, weight: int = 400, mono: bool = False) -> str:
+    family = (
+        "ui-monospace, SFMono-Regular, Consolas, monospace"
+        if mono
+        else "system-ui, -apple-system, Segoe UI, sans-serif"
+    )
+    return (
+        f'<text x="{x}" y="{y}" font-family="{family}" font-size="{size}" '
+        f'fill="{color}" font-weight="{weight}">{esc(value)}</text>'
+    )
+
+
+def svg(w: int, h: int, p: tuple, content: list[str], title: str) -> str:
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+        f'viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title)}">'
+        f"<title>{esc(title)}</title>"
+        f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12" fill="{p[0]}" stroke="{p[2]}"/>'
+        + "".join(content)
+        + "</svg>\n"
+    )
+
+
+def select_top_repos(rows: list[dict], meta: dict[str, dict], limit: int = TOP_CONTRIBS_COUNT) -> list[dict]:
+    by_repo: dict[str, list[dict]] = collections.defaultdict(list)
+    for r in rows:
+        by_repo[r["repo"]].append(r)
+
+    ranked = []
+    for repo, prs in by_repo.items():
+        m = meta[repo]
+        if m.get("archived"):
+            continue
+        prs_sorted = sorted(prs, key=lambda x: (x["merged_at"], x["number"]), reverse=True)
+        latest = prs_sorted[0]
+        ranked.append(
+            {
+                "repo": repo,
+                "stars": m["stars"],
+                "forks": m["forks"],
+                "language": m.get("language") or "Other",
+                "description": m.get("description") or latest["title"],
+                "merged_pr_count": len(prs),
+                "latest_merged_at": latest["merged_at"],
+                "latest_pr_url": latest["url"],
+                "latest_pr_number": latest["number"],
+                "latest_pr_title": latest["title"],
+                "prs_url": f"https://github.com/{repo}/pulls?q=is%3Apr+author%3A{GITHUB_USER}+is%3Amerged",
+            }
+        )
+
+    ranked.sort(key=lambda d: (d["stars"], d["merged_pr_count"], d["latest_merged_at"]), reverse=True)
+    return ranked[:limit]
+
+
+def select_featured_prs(rows: list[dict], meta: dict[str, dict], limit: int = RECENT_PRS_COUNT) -> list[dict]:
+    """Pick a balanced list of high-signal + freshest merged upstream PRs (max 1 per repo)."""
+    by_repo: dict[str, list[dict]] = collections.defaultdict(list)
+    for r in rows:
+        by_repo[r["repo"]].append(r)
+
+    per_repo_latest = []
+    for repo, prs in by_repo.items():
+        m = meta[repo]
+        if m.get("archived"):
+            continue
+        prs_sorted = sorted(prs, key=lambda x: (x["merged_at"], x["number"]), reverse=True)
+        latest = prs_sorted[0]
+        per_repo_latest.append(
+            {
+                "repo": repo,
+                "short_repo": repo.split("/", 1)[1],
+                "number": latest["number"],
+                "title": latest["title"],
+                "url": latest["url"],
+                "merged_at": latest["merged_at"],
+                "stars": m["stars"],
+                "repo_prs": len(prs),
+            }
+        )
+
+    # First guarantee the top 4 starred repos appear, then fill remaining slots with freshest recent merges.
+    by_stars = sorted(per_repo_latest, key=lambda d: (d["stars"], d["merged_at"]), reverse=True)
+    chosen: list[dict] = []
+    seen: set[str] = set()
+    for item in by_stars[:4]:
+        chosen.append(item)
+        seen.add(item["repo"])
+
+    by_recent = sorted(per_repo_latest, key=lambda d: (d["merged_at"], d["stars"]), reverse=True)
+    for item in by_recent:
+        if len(chosen) >= limit:
+            break
+        if item["repo"] not in seen:
+            chosen.append(item)
+            seen.add(item["repo"])
+
+    chosen.sort(key=lambda d: (d["stars"] >= 100, d["stars"], d["merged_at"]), reverse=True)
+    return chosen[:limit]
+
+
+def fetch_recent_posts() -> list[dict] | None:
+    try:
+        raw = http_get(FEED_EN_URL, timeout=15)
+        root = ET.fromstring(raw)
+        posts = []
+        for item in root.findall("./channel/item"):
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            pub = (item.findtext("pubDate") or "").strip()
+            date_str = ""
+            if pub:
+                try:
+                    dt = email.utils.parsedate_to_datetime(pub)
+                    date_str = dt.date().isoformat()
+                except Exception:
+                    date_str = pub[:10]
+            if title and link:
+                posts.append({"date": date_str, "title": title, "url": link})
+            if len(posts) >= MAX_POSTS:
+                break
+        return posts
+    except Exception as exc:
+        print(f"Warning: could not fetch RSS feed ({exc}); keeping existing writing block.", file=sys.stderr)
+        return None
+
+
+def replace_block(content: str, marker: str, replacement: str) -> str:
+    start = f"<!-- {marker}:START -->"
+    end = f"<!-- {marker}:END -->"
+    pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.DOTALL)
+    if not pattern.search(content):
+        raise RuntimeError(f"Missing {start} ... {end} markers in README.md")
+    return pattern.sub(f"{start}\n{replacement}\n{end}", content, count=1)
+
+
+def render_svgs(rows: list[dict], meta: dict[str, dict], top_repos: list[dict], date: str) -> dict:
+    ASSETS.mkdir(parents=True, exist_ok=True)
+    counts = collections.Counter(x["repo"] for x in rows)
+    langs = collections.Counter((meta[x["repo"]].get("language") or "Other") for x in rows)
+    if not rows or len(meta) != len(counts):
         raise RuntimeError("Incomplete metadata, refusing to publish")
-    date=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
-    for mode,p in PALETTES.items():
-        bg,card,border,fg,muted,accent,track=p
-        left=[txt(22,31,"GitHub activity",19,accent,650)]
-        metrics=[("Merged public PRs",len(rows)),("Repositories",len(counts)),("OpenEvidence PRs",sum(v for k,v in counts.items() if k.startswith("openevidence/")))]
-        for idx,(label,n) in enumerate(metrics):
-            y=65+idx*34
-            left.extend([f'<circle cx="27" cy="{y-5}" r="4" fill="{accent}"/>',txt(42,y,label,15,fg,500),txt(280,y,n,16,accent,650)])
-        left.append(txt(22,179,"Public search • "+date,11,muted,400,True))
-        (ASSETS/f"stats-blue-{mode}.svg").write_text(svg(354,192,p,left,f"{len(rows)} public merged PRs across {len(counts)} repositories"),encoding="utf-8")
-        right=[txt(22,31,"Contribution languages",19,accent,650),txt(22,54,"Primary languages of merged PR repositories",12,muted)]
-        cats=langs.most_common(6)
-        total=sum(v for _,v in cats)
-        x=22
-        for lang,n in cats:
-            w=310*n/total
-            right.append(f'<rect x="{x:.2f}" y="67" width="{w:.2f}" height="12" fill="{COLORS.get(lang,COLORS["Other"])}" rx="2"/>')
-            x+=w
-        for idx,(lang,n) in enumerate(cats):
-            x=22+(idx%2)*166; y=107+(idx//2)*25
-            right.extend([f'<circle cx="{x+5}" cy="{y-5}" r="5" fill="{COLORS.get(lang,COLORS["Other"])}"/>',txt(x+16,y,lang,13,fg,500),txt(x+106,y,f"{100*n/len(rows):.0f}%",12,muted,450)])
-        right.append(txt(22,179,"PR count, not lines of code",11,muted,400,True))
-        (ASSETS/f"languages-{mode}.svg").write_text(svg(354,192,p,right,"Primary languages of repositories with merged public pull requests"),encoding="utf-8")
-        for idx,(repo,description) in enumerate(FEATURED,1):
-            m=meta[repo]; lang=m.get("language") or "Other"
-            body=[f'<rect x="22" y="21" width="21" height="24" rx="3" fill="none" stroke="{accent}" stroke-width="1.5"/><path d="M29 22v18m-6-3h19" stroke="{accent}" stroke-width="1.1"/>',
-                  txt(54,39,repo,18,accent,650),
-                  txt(22,67,description,14,fg,400),
-                  f'<circle cx="29" cy="93" r="6" fill="{COLORS.get(lang,COLORS["Other"])}"/>',
-                  txt(42,98,lang,13,muted,500),txt(150,98,"★ "+compact(m["stars"]),13,muted,500),
-                  txt(252,98,"Forks "+compact(m["forks"]),13,muted,500),
-                  txt(391,98,f"{counts[repo]} merged PR"+("s" if counts[repo]!=1 else ""),13,accent,650)]
-            (ASSETS/f"contrib-{idx}-{mode}.svg").write_text(svg(738,118,p,body,f"{repo}: {counts[repo]} merged PR"+("s" if counts[repo]!=1 else "")),encoding="utf-8")
 
-if __name__=="__main__":
-    if len(sys.argv)==3:
-        rows=[json.loads(i) for i in pathlib.Path(sys.argv[1]).read_text().splitlines()]
-        meta={i["repo"]:i for i in map(json.loads,pathlib.Path(sys.argv[2]).read_text().splitlines())}
+    upstream_stars = sum(m["stars"] for m in meta.values())
+
+    for mode, p in PALETTES.items():
+        bg, card, border, fg, muted, accent, track = p
+        left = [txt(22, 31, "Open source activity", 19, accent, 650)]
+        metrics = [
+            ("Merged public PRs", str(len(rows))),
+            ("External repositories", str(len(counts))),
+            ("Upstream repo stars", compact(upstream_stars)),
+        ]
+        for idx, (label, val) in enumerate(metrics):
+            y = 65 + idx * 34
+            left.extend(
+                [
+                    f'<circle cx="27" cy="{y - 5}" r="4" fill="{accent}"/>',
+                    txt(42, y, label, 15, fg, 500),
+                    txt(272, y, val, 16, accent, 650),
+                ]
+            )
+        left.append(txt(22, 179, "Auto-synced • " + date, 11, muted, 400, True))
+        (ASSETS / f"stats-blue-{mode}.svg").write_text(
+            svg(354, 192, p, left, f"{len(rows)} merged public PRs across {len(counts)} external repositories"),
+            encoding="utf-8",
+        )
+
+        right = [
+            txt(22, 31, "Contribution languages", 19, accent, 650),
+            txt(22, 54, "Primary languages of merged PR repositories", 12, muted),
+        ]
+        cats = langs.most_common(6)
+        total = sum(v for _, v in cats)
+        x = 22.0
+        for lang, n in cats:
+            w = 310.0 * n / total
+            right.append(
+                f'<rect x="{x:.2f}" y="67" width="{w:.2f}" height="12" fill="{COLORS.get(lang, COLORS["Other"])}" rx="2"/>'
+            )
+            x += w
+        for idx, (lang, n) in enumerate(cats):
+            lx = 22 + (idx % 2) * 166
+            ly = 107 + (idx // 2) * 25
+            right.extend(
+                [
+                    f'<circle cx="{lx + 5}" cy="{ly - 5}" r="5" fill="{COLORS.get(lang, COLORS["Other"])}"/>',
+                    txt(lx + 16, ly, lang, 13, fg, 500),
+                    txt(lx + 106, ly, f"{100 * n / len(rows):.0f}%", 12, muted, 450),
+                ]
+            )
+        right.append(txt(22, 179, "PR count, external repos only", 11, muted, 400, True))
+        (ASSETS / f"languages-{mode}.svg").write_text(
+            svg(354, 192, p, right, "Primary languages of external repositories with merged public pull requests"),
+            encoding="utf-8",
+        )
+
+        for idx, item in enumerate(top_repos, 1):
+            lang = item["language"]
+            desc = truncate(item["description"], 84)
+            pr_label = f"{item['merged_pr_count']} merged PR" + ("s" if item["merged_pr_count"] != 1 else "")
+            body = [
+                f'<rect x="22" y="21" width="21" height="24" rx="3" fill="none" stroke="{accent}" stroke-width="1.5"/>'
+                f'<path d="M29 22v18m-6-3h19" stroke="{accent}" stroke-width="1.1"/>',
+                txt(54, 39, item["repo"], 18, accent, 650),
+                txt(22, 67, desc, 14, fg, 400),
+                f'<circle cx="29" cy="93" r="6" fill="{COLORS.get(lang, COLORS["Other"])}"/>',
+                txt(42, 98, lang, 13, muted, 500),
+                txt(150, 98, "★ " + compact(item["stars"]), 13, muted, 500),
+                txt(252, 98, "Forks " + compact(item["forks"]), 13, muted, 500),
+                txt(391, 98, pr_label, 13, accent, 650),
+            ]
+            (ASSETS / f"contrib-{idx}-{mode}.svg").write_text(
+                svg(738, 118, p, body, f"{item['repo']}: {pr_label}"),
+                encoding="utf-8",
+            )
+
+    return {
+        "updated_at": date,
+        "merged_pr_count": len(rows),
+        "repo_count": len(counts),
+        "upstream_stars": upstream_stars,
+        "languages": [{"name": k, "prs": v} for k, v in langs.most_common(6)],
+    }
+
+
+def update_readme(top_repos: list[dict], featured_prs: list[dict], posts: list[dict] | None) -> None:
+    content = README_PATH.read_text(encoding="utf-8")
+
+    contrib_lines = []
+    for idx, item in enumerate(top_repos, 1):
+        pr_word = "PR" if item["merged_pr_count"] == 1 else "PRs"
+        alt = esc(f"{item['repo']} ({item['merged_pr_count']} merged {pr_word})")
+        contrib_lines.append(
+            f'<p align="left"><a href="{item["prs_url"]}">'
+            f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-{idx}-dark.svg">'
+            f'<img width="640" align="center" alt="{alt}" src="./assets/contrib-{idx}-light.svg"></picture></a></p>'
+        )
+    content = replace_block(content, "CONTRIBUTIONS", "\n".join(contrib_lines))
+
+    pr_lines = ["| Project | Pull request |", "| :--- | :--- |"]
+    for pr in featured_prs:
+        title = truncate(pr["title"], 88).replace("|", "\\|")
+        pr_lines.append(f'| [{pr["short_repo"]} #{pr["number"]}]({pr["url"]}) | {title} |')
+    content = replace_block(content, "RECENT_PRS", "\n".join(pr_lines))
+
+    if posts:
+        writing_lines = [
+            f'- <samp>{p["date"]}</samp> · [{p["title"]}]({p["url"]})'
+            for p in posts
+        ]
+        content = replace_block(content, "WRITING", "\n".join(writing_lines))
+
+    README_PATH.write_text(content, encoding="utf-8")
+
+
+def main() -> None:
+    if len(sys.argv) == 3:
+        rows = [json.loads(i) for i in pathlib.Path(sys.argv[1]).read_text().splitlines() if i.strip()]
+        meta = {i["repo"]: i for i in map(json.loads, pathlib.Path(sys.argv[2]).read_text().splitlines()) if i}
     else:
-        rows=query(); meta=metadata(rows)
-    render(rows,meta)
+        rows = query_merged_prs()
+        meta = fetch_repo_metadata(rows)
+
+    date = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    top_repos = select_top_repos(rows, meta, TOP_CONTRIBS_COUNT)
+    featured_prs = select_featured_prs(rows, meta, RECENT_PRS_COUNT)
+    summary = render_svgs(rows, meta, top_repos, date)
+
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    payload = {
+        **summary,
+        "top_repos": select_top_repos(rows, meta, 6),
+        "featured_prs": featured_prs,
+    }
+    (DATA_DIR / "contributions.json").write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
+    posts = fetch_recent_posts()
+    update_readme(top_repos, featured_prs, posts)
+    print(
+        f"Synced {summary['merged_pr_count']} external merged PRs across "
+        f"{summary['repo_count']} repos ({summary['upstream_stars']} upstream stars)."
+    )
+
+
+if __name__ == "__main__":
+    main()

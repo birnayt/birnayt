@@ -1,0 +1,170 @@
+{
+  "updated_at": "2026-12-23",
+  "merged_pr_count": 112,
+  "repo_count": 27,
+  "upstream_stars": 10855,
+  "languages": [
+    {
+      "name": "Python",
+      "prs": 57
+    },
+    {
+      "name": "C++",
+      "prs": 36
+    },
+    {
+      "name": "C",
+      "prs": 7
+    },
+    {
+      "name": "Rust",
+      "prs": 6
+    },
+    {
+      "name": "TypeScript",
+      "prs": 6
+    }
+  ],
+  "top_repos": [
+    {
+      "repo": "storytold/figcraft",
+      "stars": 6197,
+      "forks": 2157,
+      "language": "Rust",
+      "description": "FigCraft: interface design and prototyping; an open-source, clean-room reimplementation of collaborative design workflows in pure Rust",
+      "merged_pr_count": 1,
+      "latest_merged_at": "2026-12-05",
+      "latest_pr_url": "https://github.com/storytold/figcraft/pull/3056",
+      "latest_pr_number": 3056,
+      "latest_pr_title": "format(penpot): preserve verticalAlign, paragraph textAlign, and dominant font style",
+      "prs_url": "https://github.com/storytold/figcraft/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"
+    },
+    {
+      "repo": "bitshifter/glam-rs",
+      "stars": 2116,
+      "forks": 214,
+      "language": "Rust",
+      "description": "A simple and fast linear algebra library for games and graphics",
+      "merged_pr_count": 2,
+      "latest_merged_at": "2026-12-19",
+      "latest_pr_url": "https://github.com/bitshifter/glam-rs/pull/928",
+      "latest_pr_number": 928,
+      "latest_pr_title": "fix(vec): avoid underflow and overflow in angle_between and angle_to",
+      "prs_url": "https://github.com/bitshifter/glam-rs/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"
+    },
+    {
+      "repo": "maddada/Ghostex",
+      "stars": 1916,
+      "forks": 160,
+      "language": "Rust",
+      "description": "The Best Native Agents Workspace. Fully Rust & GPUI based. Mobile apps. 20+ agents. Native Ghostty.",
+      "merged_pr_count": 2,
+      "latest_merged_at": "2026-12-09",
+      "latest_pr_url": "https://github.com/maddada/Ghostex/pull/1444",
+      "latest_pr_number": 1444,
+      "latest_pr_title": "fix(chat): render plain local file URI images",
+      "prs_url": "https://github.com/maddada/Ghostex/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"
+    },
+    {
+      "repo": "Lokathor/wide",
+      "stars": 569,
+      "forks": 64,
+      "language": "Rust",
+      "description": "A crate to help you go wide. By which I mean use SIMD stuff.",
+      "merged_pr_count": 1,
+      "latest_merged_at": "2026-12-15",
+      "latest_pr_url": "https://github.com/Lokathor/wide/pull/415",
+      "latest_pr_number": 415,
+      "latest_pr_title": "Avoid premature overflow in sinh and cosh across f32x4/8/16 and f64x2/4/8",
+      "prs_url": "https://github.com/Lokathor/wide/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"
+    },
+    {
+      "repo": "openevidence/meridian",
+      "stars": 21,
+      "forks": 5,
+      "language": "Python",
+      "description": "Prevent overflow and directional ranking loss on extreme finite OOD transform() queries",
+      "merged_pr_count": 2,
+      "latest_merged_at": "2026-12-18",
+      "latest_pr_url": "https://github.com/openevidence/meridian/pull/7",
+      "latest_pr_number": 7,
+      "latest_pr_title": "Prevent overflow and directional ranking loss on extreme finite OOD transform() queries",
+      "prs_url": "https://github.com/openevidence/meridian/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"
+    },
+    {
+      "repo": "openevidence/nomos",
+      "stars": 6,
+      "forks": 3,
+      "language": "Python",
+      "description": "nomos: Causal gene regulatory network reconstruction, context-aware regulons, and nonlinear perturbation modeling.",
+      "merged_pr_count": 1,
+      "latest_merged_at": "2026-12-17",
+      "latest_pr_url": "https://github.com/openevidence/nomos/pull/3",
+      "latest_pr_number": 3,
+      "latest_pr_title": "Fix batch_key/donor_key consistency in exposure shrinkage, cyclic flow, epistasis cloud, and single-batch Mirror e-BH",
+      "prs_url": "https://github.com/openevidence/nomos/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"
+    }
+  ],
+  "featured_prs": [
+    {
+      "repo": "storytold/figcraft",
+      "short_repo": "figcraft",
+      "number": 3056,
+      "title": "format(penpot): preserve verticalAlign, paragraph textAlign, and dominant font style",
+      "url": "https://github.com/storytold/figcraft/pull/3056",
+      "merged_at": "2026-12-05",
+      "stars": 6197,
+      "repo_prs": 1
+    },
+    {
+      "repo": "bitshifter/glam-rs",
+      "short_repo": "glam-rs",
+      "number": 928,
+      "title": "fix(vec): avoid underflow and overflow in angle_between and angle_to",
+      "url": "https://github.com/bitshifter/glam-rs/pull/928",
+      "merged_at": "2026-12-19",
+      "stars": 2116,
+      "repo_prs": 2
+    },
+    {
+      "repo": "maddada/Ghostex",
+      "short_repo": "Ghostex",
+      "number": 1444,
+      "title": "fix(chat): render plain local file URI images",
+      "url": "https://github.com/maddada/Ghostex/pull/1444",
+      "merged_at": "2026-12-09",
+      "stars": 1916,
+      "repo_prs": 2
+    },
+    {
+      "repo": "Lokathor/wide",
+      "short_repo": "wide",
+      "number": 415,
+      "title": "Avoid premature overflow in sinh and cosh across f32x4/8/16 and f64x2/4/8",
+      "url": "https://github.com/Lokathor/wide/pull/415",
+      "merged_at": "2026-12-15",
+      "stars": 569,
+      "repo_prs": 1
+    },
+    {
+      "repo": "openevidence/fulcrum",
+      "short_repo": "fulcrum",
+      "number": 13,
+      "title": "Avoid RuntimeWarning on zero-support leaves in compute_heat_trace_weights",
+      "url": "https://github.com/openevidence/fulcrum/pull/13",
+      "merged_at": "2026-12-22",
+      "stars": 3,
+      "repo_prs": 3
+    },
+    {
+      "repo": "openevidence/orrery",
+      "short_repo": "orrery",
+      "number": 10,
+      "title": "fix(server): close mmap descriptors cleanly on shutdown and publish aligned cache atomically",
+      "url": "https://github.com/openevidence/orrery/pull/10",
+      "merged_at": "2026-12-22",
+      "stars": 2,
+      "repo_prs": 7
+    }
+  ]
+}

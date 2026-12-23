@@ -1,26 +1,35 @@
-name: Refresh public contribution cards
+name: Refresh public contribution cards and README
 on:
   schedule:
-    - cron: '35 9 * * 1'
+    - cron: '17 */6 * * *'
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/render_stats.py'
+      - '.github/workflows/refresh.yml'
 permissions:
   contents: write
+concurrency:
+  group: refresh-profile
+  cancel-in-progress: true
 jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Refresh cards from public GitHub search
+      - name: Refresh cards, JSON feed and README from GitHub + RSS
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/render_stats.py
-      - name: Save updated public cards
+      - name: Save updated public profile
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/
+          git add README.md assets/ data/contributions.json
           if ! git diff --cached --quiet; then
-            git commit -m "Refresh verified public contribution cards"
+            git commit -m "chore: sync public contributions and writing [skip ci]"
             git push
           fi

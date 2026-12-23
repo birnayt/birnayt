@@ -7,7 +7,7 @@ Software engineer based in Dublin. I build native apps and web systems, contribu
 </p>
 
 <p align="left">
-  <a href="https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stats-blue-dark.svg"><img align="center" height="168" alt="Public open-source contribution statistics" src="./assets/stats-blue-light.svg"></picture></a>&nbsp;&nbsp;<a href="https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg"><img align="center" height="168" alt="Primary languages of merged PR repositories" src="./assets/languages-light.svg"></picture></a>
+  <a href="https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic+-user%3Abirnayt&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stats-blue-dark.svg"><img align="center" height="168" alt="Public open-source contribution statistics" src="./assets/stats-blue-light.svg"></picture></a>&nbsp;&nbsp;<a href="https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic+-user%3Abirnayt&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg"><img align="center" height="168" alt="Primary languages of merged PR repositories" src="./assets/languages-light.svg"></picture></a>
 </p>
 
 ### Selected work
@@ -17,27 +17,33 @@ Software engineer based in Dublin. I build native apps and web systems, contribu
 
 ### Top contributions
 
-<p align="left"><a href="https://github.com/bitshifter/glam-rs/pull/928"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-1-dark.svg"><img width="640" align="center" alt="glam-rs: stable angle calculations" src="./assets/contrib-1-light.svg"></picture></a></p>
-<p align="left"><a href="https://github.com/Lokathor/wide/pull/415"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-2-dark.svg"><img width="640" align="center" alt="wide: premature SIMD overflow fix" src="./assets/contrib-2-light.svg"></picture></a></p>
-<p align="left"><a href="https://github.com/openevidence/septum/pull/4"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-3-dark.svg"><img width="640" align="center" alt="SEPTUM: memory optimization" src="./assets/contrib-3-light.svg"></picture></a></p>
+<!-- CONTRIBUTIONS:START -->
+<p align="left"><a href="https://github.com/storytold/figcraft/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-1-dark.svg"><img width="640" align="center" alt="storytold/figcraft (1 merged PR)" src="./assets/contrib-1-light.svg"></picture></a></p>
+<p align="left"><a href="https://github.com/bitshifter/glam-rs/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-2-dark.svg"><img width="640" align="center" alt="bitshifter/glam-rs (2 merged PRs)" src="./assets/contrib-2-light.svg"></picture></a></p>
+<p align="left"><a href="https://github.com/maddada/Ghostex/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-3-dark.svg"><img width="640" align="center" alt="maddada/Ghostex (2 merged PRs)" src="./assets/contrib-3-light.svg"></picture></a></p>
+<!-- CONTRIBUTIONS:END -->
 
-A few changes merged upstream:
+Recent merged pull requests:
 
-| Project | Contribution |
+<!-- RECENT_PRS:START -->
+| Project | Pull request |
 | :--- | :--- |
-| [wide #415](https://github.com/Lokathor/wide/pull/415) | Avoided premature SIMD overflow in sinh and cosh. |
-| [glam-rs #926](https://github.com/bitshifter/glam-rs/pull/926) | Prevented out-of-domain acos approximation from producing NaN. |
-| [SEPTUM #4](https://github.com/openevidence/septum/pull/4) | Reduced peak RSS by 59% on a 1.04M-transcript workload. |
-| [glam-rs #928](https://github.com/bitshifter/glam-rs/pull/928) | Avoided angle calculation underflow and overflow across vector types. |
-| [APSIDAL #1](https://github.com/openevidence/apsidal/pull/1) | Prevented false-positive corruption cascades in fine-mapping; validated across 1,206 benchmark cases. |
-| [CUPELLA #3](https://github.com/openevidence/cupella/pull/3) | Stabilized MaxLFQ scale pinning using log2-sum-exp, retaining normal-path outputs. |
+| [figcraft #3056](https://github.com/storytold/figcraft/pull/3056) | format(penpot): preserve verticalAlign, paragraph textAlign, and dominant font style |
+| [glam-rs #928](https://github.com/bitshifter/glam-rs/pull/928) | fix(vec): avoid underflow and overflow in angle_between and angle_to |
+| [Ghostex #1444](https://github.com/maddada/Ghostex/pull/1444) | fix(chat): render plain local file URI images |
+| [wide #415](https://github.com/Lokathor/wide/pull/415) | Avoid premature overflow in sinh and cosh across f32x4/8/16 and f64x2/4/8 |
+| [fulcrum #13](https://github.com/openevidence/fulcrum/pull/13) | Avoid RuntimeWarning on zero-support leaves in compute_heat_trace_weights |
+| [orrery #10](https://github.com/openevidence/orrery/pull/10) | fix(server): close mmap descriptors cleanly on shutdown and publish aligned cache atomi… |
+<!-- RECENT_PRS:END -->
 
-<samp>[All merged public PRs →](https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests)</samp>
+<samp>[All merged public PRs →](https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic+-user%3Abirnayt&type=pullrequests)</samp>
 
-### Writing & research
+### Writing
 
-- <samp>2026-12-23</samp> · [Single-cell immunotherapy benchmark](https://birnayt.com/en/posts/single-cell-immunotherapy-benchmark/) · [Research archive](https://doi.org/10.5281/zenodo.25548308)
-- <samp>2026-12-23</samp> · [Numerical edge cases](https://birnayt.com/en/posts/numerical-edge-cases/) · Lessons from merged upstream fixes.
+<!-- WRITING:START -->
+- <samp>2026-12-23</samp> · [What does a single-gene baseline reveal about immunotherapy signatures?](https://birnayt.com/en/posts/single-cell-immunotherapy-benchmark/)
+- <samp>2026-12-23</samp> · [Small numerical edge cases, real upstream fixes](https://birnayt.com/en/posts/numerical-edge-cases/)
+<!-- WRITING:END -->
 
 <samp><a href="https://birnayt.com/en/">All posts →</a> · <a href="https://birnayt.com/en/feed.xml">RSS</a></samp>
 
