@@ -2,7 +2,7 @@
   "updated_at": "2026-12-23",
   "merged_pr_count": 113,
   "repo_count": 27,
-  "upstream_stars": 10873,
+  "upstream_stars": 10879,
   "languages": [
     {
       "name": "Python",
@@ -28,7 +28,7 @@
   "top_repos": [
     {
       "repo": "Lokathor/wide",
-      "stars": 570,
+      "stars": 571,
       "forks": 64,
       "language": "Rust",
       "description": "Correct subnormal logarithms across six SIMD backends.",
@@ -83,7 +83,7 @@
       "url": "https://github.com/Lokathor/wide/pull/417",
       "merged_at": "2026-12-23T11:47:19Z",
       "short_repo": "wide",
-      "stars": 570,
+      "stars": 571,
       "repo_prs": 2
     },
     {
@@ -145,7 +145,7 @@
       "url": "https://github.com/Lokathor/wide/pull/417",
       "merged_at": "2026-12-23T11:47:19Z",
       "short_repo": "wide",
-      "stars": 570,
+      "stars": 571,
       "repo_prs": 2
     },
     {
