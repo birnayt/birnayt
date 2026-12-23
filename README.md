@@ -1,5 +1,3 @@
-<img align="right" width="56" height="56" src="https://avatars.githubusercontent.com/u/43897881?v=4&s=112" alt="Lucas Rodrigues" />
-
 ### Hi, I'm Lucas Rodrigues · birnayt
 
 Software engineer based in Dublin. I build native apps and web systems, contribute to open source, and investigate numerical correctness and reproducibility in scientific software.
