@@ -3,7 +3,7 @@
 Software engineer based in Dublin. I build native apps and web systems, contribute to open source, and investigate numerical correctness and reproducibility in scientific software.
 
 <p>
-  <samp><a href="https://birnayt.com/">website</a> · <a href="https://www.linkedin.com/in/lucasfrodriguesb/">linkedin</a> · <a href="https://orcid.org/0009-0006-5816-4771">orcid</a> · <a href="mailto:research@birnayt.com">research@birnayt.com</a></samp>
+  <samp><a href="https://birnayt.com/">blog</a> · <a href="https://birnayt.com/en/about/">about</a> · <a href="https://www.linkedin.com/in/lucasfrodriguesb/">linkedin</a> · <a href="https://orcid.org/0009-0006-5816-4771">orcid</a> · <a href="mailto:research@birnayt.com">research@birnayt.com</a></samp>
 </p>
 
 <a href="https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests">
@@ -42,9 +42,10 @@ A few changes merged upstream:
 
 ### Writing & research
 
-- <samp>2026-12-23</samp> · [Single-gene CXCL13 and complex signatures in a multi-cancer immunotherapy benchmark](https://doi.org/10.5281/zenodo.25548308) · Dataset, manuscript and reproducibility artifacts.
+- <samp>2026-12-23</samp> · [Single-cell immunotherapy benchmark](https://birnayt.com/en/posts/single-cell-immunotherapy-benchmark/) · [Research archive](https://doi.org/10.5281/zenodo.25548308)
+- <samp>2026-12-23</samp> · [Numerical edge cases](https://birnayt.com/en/posts/numerical-edge-cases/) · Lessons from merged upstream fixes.
 
-<samp><a href="https://birnayt.com/">Personal website →</a></samp>
+<samp><a href="https://birnayt.com/en/">All posts →</a> · <a href="https://birnayt.com/en/feed.xml">RSS</a></samp>
 
 ---
 
