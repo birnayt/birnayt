@@ -17,7 +17,6 @@ Software engineer based in Dublin. I build native apps and web systems, contribu
 
 - **[Pipa Desk](https://pipadesk.com/)** · Native remote access to macOS from iPhone and iPad.
 - **[IO scRNA LOCO benchmark](https://github.com/birnayt/io-sc-loco-benchmark)** · Reproducible donor-level benchmarking of immunotherapy response signatures across independent public single-cell cohorts. [Research archive](https://doi.org/10.5281/zenodo.25548308).
-- **[Beyond Anvil](https://beyondanvil.com/)** · An independent 3D fantasy action RPG in development.
 
 ### Open source
 
