@@ -12,7 +12,7 @@ Software engineer in Dublin. Building apps, tools, and contributing to open sour
 
 ### Selected work
 
-- **[fpcert](https://github.com/birnayt/fpcert)** · Apache-2.0 static and symbolic floating-point verifier for compiled PTX, Triton MLIR, and LLVM IR with Z3 SMT and Lean 4 structural certificates. [Write-up](https://birnayt.com/en/posts/fpcert-gpu-ir-verifier/).
+- **[fpcert](https://github.com/birnayt/fpcert)** · Apache-2.0 floating-point counterexample finder and differential verifier for compiled PTX, Triton MLIR, and LLVM IR. [Write-up](https://birnayt.com/en/posts/fpcert-gpu-ir-verifier/).
 - **[Pipa Desk](https://pipadesk.com/)** · Native remote access to macOS from iPhone and iPad.
 
 
@@ -63,7 +63,7 @@ Most recently merged pull requests (one per repository):
 ### Writing
 
 <!-- WRITING:START -->
-- <samp>2026-12-23</samp> · [Verifying compiled GPU kernels with Z3 and Lean 4: why I built fpcert](https://birnayt.com/en/posts/fpcert-gpu-ir-verifier/)
+- <samp>2026-12-23</samp> · [How −17 turns into NaN in a GPU router](https://birnayt.com/en/posts/fpcert-gpu-ir-verifier/)
 - <samp>2026-12-23</samp> · [When the same tumor model isn't the same tumor: a 410,616-cell reproducibility audit](https://birnayt.com/en/posts/mc38-reproducibility-audit/)
 - <samp>2026-12-23</samp> · [Four numerical bugs hiding in fast math and scientific code](https://birnayt.com/en/posts/numerical-edge-cases/)
 - <samp>2026-12-23</samp> · [What a single-gene baseline reveals across 1.5M single cells](https://birnayt.com/en/posts/single-cell-immunotherapy-benchmark/)
