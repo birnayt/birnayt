@@ -3,7 +3,7 @@
 Software engineer in Dublin. Building apps, tools, and contributing to open source.
 
 <p>
-  <samp><a href="https://birnayt.com/">blog</a> · <a href="https://birnayt.com/en/about/">about</a> · <a href="https://www.linkedin.com/in/lucasfrodriguesb/">linkedin</a> · <a href="https://orcid.org/0009-0006-5816-4771">orcid</a> · <a href="mailto:apps@birnayt.com">apps@birnayt.com</a></samp>
+  <samp><a href="https://birnayt.com/">blog</a> · <a href="https://birnayt.com/en/about/">about</a> · <a href="https://www.linkedin.com/in/lucasfrodriguesb/">linkedin</a> · <a href="https://orcid.org/0009-0006-5816-4771">orcid</a> · <a href="https://buymeacoffee.com/birnayt">coffee</a> · <a href="mailto:apps@birnayt.com">apps@birnayt.com</a></samp>
 </p>
 
 <p align="left">
@@ -53,3 +53,4 @@ Recent merged pull requests:
 
 - Professional: [LinkedIn](https://www.linkedin.com/in/lucasfrodriguesb/) · [apps@birnayt.com](mailto:apps@birnayt.com)
 - Research: [ORCID](https://orcid.org/0009-0006-5816-4771) · [Zenodo](https://doi.org/10.5281/zenodo.25548308) · [research@birnayt.com](mailto:research@birnayt.com)
+- Support: [Buy Me a Coffee](https://buymeacoffee.com/birnayt)
