@@ -1,8 +1,8 @@
 {
   "updated_at": "2026-12-23",
-  "merged_pr_count": 112,
+  "merged_pr_count": 113,
   "repo_count": 27,
-  "upstream_stars": 10855,
+  "upstream_stars": 10866,
   "languages": [
     {
       "name": "Python",
@@ -13,12 +13,12 @@
       "prs": 36
     },
     {
-      "name": "C",
+      "name": "Rust",
       "prs": 7
     },
     {
-      "name": "Rust",
-      "prs": 6
+      "name": "C",
+      "prs": 7
     },
     {
       "name": "TypeScript",
@@ -28,8 +28,8 @@
   "top_repos": [
     {
       "repo": "storytold/figcraft",
-      "stars": 6197,
-      "forks": 2157,
+      "stars": 6205,
+      "forks": 2159,
       "language": "Rust",
       "description": "FigCraft: interface design and prototyping; an open-source, clean-room reimplementation of collaborative design workflows in pure Rust",
       "merged_pr_count": 1,
@@ -54,8 +54,8 @@
     },
     {
       "repo": "maddada/Ghostex",
-      "stars": 1916,
-      "forks": 160,
+      "stars": 1918,
+      "forks": 159,
       "language": "Rust",
       "description": "The Best Native Agents Workspace. Fully Rust & GPUI based. Mobile apps. 20+ agents. Native Ghostty.",
       "merged_pr_count": 2,
@@ -67,15 +67,15 @@
     },
     {
       "repo": "Lokathor/wide",
-      "stars": 569,
+      "stars": 570,
       "forks": 64,
       "language": "Rust",
       "description": "A crate to help you go wide. By which I mean use SIMD stuff.",
-      "merged_pr_count": 1,
-      "latest_merged_at": "2026-12-15",
-      "latest_pr_url": "https://github.com/Lokathor/wide/pull/415",
-      "latest_pr_number": 415,
-      "latest_pr_title": "Avoid premature overflow in sinh and cosh across f32x4/8/16 and f64x2/4/8",
+      "merged_pr_count": 2,
+      "latest_merged_at": "2026-12-23",
+      "latest_pr_url": "https://github.com/Lokathor/wide/pull/417",
+      "latest_pr_number": 417,
+      "latest_pr_title": "Fix subnormal handling in ln, log2, and log10",
       "prs_url": "https://github.com/Lokathor/wide/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"
     },
     {
@@ -113,7 +113,7 @@
       "title": "format(penpot): preserve verticalAlign, paragraph textAlign, and dominant font style",
       "url": "https://github.com/storytold/figcraft/pull/3056",
       "merged_at": "2026-12-05",
-      "stars": 6197,
+      "stars": 6205,
       "repo_prs": 1
     },
     {
@@ -133,18 +133,18 @@
       "title": "fix(chat): render plain local file URI images",
       "url": "https://github.com/maddada/Ghostex/pull/1444",
       "merged_at": "2026-12-09",
-      "stars": 1916,
+      "stars": 1918,
       "repo_prs": 2
     },
     {
       "repo": "Lokathor/wide",
       "short_repo": "wide",
-      "number": 415,
-      "title": "Avoid premature overflow in sinh and cosh across f32x4/8/16 and f64x2/4/8",
-      "url": "https://github.com/Lokathor/wide/pull/415",
-      "merged_at": "2026-12-15",
-      "stars": 569,
-      "repo_prs": 1
+      "number": 417,
+      "title": "Fix subnormal handling in ln, log2, and log10",
+      "url": "https://github.com/Lokathor/wide/pull/417",
+      "merged_at": "2026-12-23",
+      "stars": 570,
+      "repo_prs": 2
     },
     {
       "repo": "openevidence/fulcrum",

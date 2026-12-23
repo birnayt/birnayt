@@ -31,7 +31,7 @@ Recent merged pull requests:
 | [figcraft #3056](https://github.com/storytold/figcraft/pull/3056) | format(penpot): preserve verticalAlign, paragraph textAlign, and dominant font style |
 | [glam-rs #928](https://github.com/bitshifter/glam-rs/pull/928) | fix(vec): avoid underflow and overflow in angle_between and angle_to |
 | [Ghostex #1444](https://github.com/maddada/Ghostex/pull/1444) | fix(chat): render plain local file URI images |
-| [wide #415](https://github.com/Lokathor/wide/pull/415) | Avoid premature overflow in sinh and cosh across f32x4/8/16 and f64x2/4/8 |
+| [wide #417](https://github.com/Lokathor/wide/pull/417) | Fix subnormal handling in ln, log2, and log10 |
 | [fulcrum #13](https://github.com/openevidence/fulcrum/pull/13) | Avoid RuntimeWarning on zero-support leaves in compute_heat_trace_weights |
 | [orrery #10](https://github.com/openevidence/orrery/pull/10) | fix(server): close mmap descriptors cleanly on shutdown and publish aligned cache atomi… |
 <!-- RECENT_PRS:END -->
