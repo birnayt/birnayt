@@ -12,6 +12,7 @@ Software engineer in Dublin. Building apps, tools, and contributing to open sour
 
 ### Selected work
 
+- **[fpcert](https://github.com/birnayt/fpcert)** · Apache-2.0 static and symbolic floating-point verifier for compiled PTX, Triton MLIR, and LLVM IR with Z3 SMT and Lean 4 structural certificates. [Write-up](https://birnayt.com/en/posts/fpcert-gpu-ir-verifier/).
 - **[Pipa Desk](https://pipadesk.com/)** · Native remote access to macOS from iPhone and iPad.
 
 
@@ -42,7 +43,7 @@ Selected additional merged numerical fixes:
 - **[SEPTUM #3](https://github.com/openevidence/septum/pull/3)** · Center moment accumulation to avoid catastrophic cancellation in covariance.
 - **[Cupella #3](https://github.com/openevidence/cupella/pull/3)** · Stabilize MaxLFQ scale pinning with log2sumexp.
 
-In review (open and not merged as of 2026-12-23): [ONNX Runtime #34591](https://github.com/microsoft/onnxruntime/pull/34591) (tanh), [llama.cpp #34819](https://github.com/ggml-org/llama.cpp/pull/34819) (expm1), [Candle #4269](https://github.com/huggingface/candle/pull/4269) (layer normalization), [vLLM #75198](https://github.com/vllm-project/vllm/pull/75198) (NVFP4), [FBGEMM #7088](https://github.com/pytorch/FBGEMM/pull/7088) (BF16).
+In review (open and not merged as of 2026-12-23): [oneDNN #6896](https://github.com/uxlfoundation/oneDNN/pull/6896) (AVX-512 gelu_erf, reviewer-approved), [TensorRT-LLM #24462](https://github.com/NVIDIA/TensorRT-LLM/pull/24462) (Blackwell NVFP4, reviewer-approved), [TransformerEngine #4180](https://github.com/NVIDIA/TransformerEngine/pull/4180) (LSE NaN), [FlashInfer #11234](https://github.com/flashinfer-ai/flashinfer/pull/11234) (Mamba softplus), [vLLM #76940](https://github.com/vllm-project/vllm/pull/76940) (FP8 quant), [SGLang #60334](https://github.com/sgl-project/sglang/pull/60334) / [#60620](https://github.com/sgl-project/sglang/pull/60620), [FBGEMM #7088](https://github.com/pytorch/FBGEMM/pull/7088) (BF16), [DeepGEMM #593](https://github.com/deepseek-ai/DeepGEMM/pull/593) (sqrt_softplus), [ONNX Runtime #34591](https://github.com/microsoft/onnxruntime/pull/34591) (tanh), [llama.cpp #34819](https://github.com/ggml-org/llama.cpp/pull/34819) (expm1), [Candle #4269](https://github.com/huggingface/candle/pull/4269) (layer norm), [vLLM #75198](https://github.com/vllm-project/vllm/pull/75198) (NVFP4).
 
 Most recently merged pull requests (one per repository):
 
@@ -62,6 +63,7 @@ Most recently merged pull requests (one per repository):
 ### Writing
 
 <!-- WRITING:START -->
+- <samp>2026-12-23</samp> · [Verifying compiled GPU kernels with Z3 and Lean 4: why I built fpcert](https://birnayt.com/en/posts/fpcert-gpu-ir-verifier/)
 - <samp>2026-12-23</samp> · [When the same tumor model isn't the same tumor: a 410,616-cell reproducibility audit](https://birnayt.com/en/posts/mc38-reproducibility-audit/)
 - <samp>2026-12-23</samp> · [Four numerical bugs hiding in fast math and scientific code](https://birnayt.com/en/posts/numerical-edge-cases/)
 - <samp>2026-12-23</samp> · [What a single-gene baseline reveals across 1.5M single cells](https://birnayt.com/en/posts/single-cell-immunotherapy-benchmark/)
