@@ -9,7 +9,7 @@ Software engineer based in Dublin. I build native apps and web systems, contribu
 </p>
 
 <p align="left">
-  <a href="https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg"><img align="center" width="48%" alt="Public open-source contribution statistics" src="./assets/activity-light.svg"></picture></a>
+  <a href="https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stats-blue-dark.svg"><img align="center" width="48%" alt="Public open-source contribution statistics" src="./assets/stats-blue-light.svg"></picture></a>
   <a href="https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg"><img align="center" width="48%" alt="Primary languages of merged PR repositories" src="./assets/languages-light.svg"></picture></a>
 </p>
 

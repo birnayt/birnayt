@@ -82,7 +82,7 @@ def render(rows,meta):
             y=65+idx*34
             left.extend([f'<circle cx="27" cy="{y-5}" r="4" fill="{accent}"/>',txt(42,y,label,15,fg,500),txt(280,y,n,16,accent,650)])
         left.append(txt(22,179,"Public search • "+date,11,muted,400,True))
-        (ASSETS/f"activity-{mode}.svg").write_text(svg(354,192,p,left,f"{len(rows)} public merged PRs across {len(counts)} repositories"),encoding="utf-8")
+        (ASSETS/f"stats-blue-{mode}.svg").write_text(svg(354,192,p,left,f"{len(rows)} public merged PRs across {len(counts)} repositories"),encoding="utf-8")
         right=[txt(22,31,"Contribution languages",19,accent,650),txt(22,54,"Primary languages of merged PR repositories",12,muted)]
         cats=langs.most_common(6)
         total=sum(v for _,v in cats)
