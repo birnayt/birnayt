@@ -1,9 +1,9 @@
 ### Hi, I'm Lucas Rodrigues · birnayt
 
-Software engineer based in Dublin. I build native apps and web systems, contribute to open source, and investigate numerical correctness and reproducibility in scientific software.
+Software engineer in Dublin. Building apps, tools, and contributing to open source.
 
 <p>
-  <samp><a href="https://birnayt.com/">blog</a> · <a href="https://birnayt.com/en/about/">about</a> · <a href="https://www.linkedin.com/in/lucasfrodriguesb/">linkedin</a> · <a href="https://orcid.org/0009-0006-5816-4771">orcid</a> · <a href="mailto:research@birnayt.com">research@birnayt.com</a></samp>
+  <samp><a href="https://birnayt.com/">blog</a> · <a href="https://birnayt.com/en/about/">about</a> · <a href="https://www.linkedin.com/in/lucasfrodriguesb/">linkedin</a> · <a href="https://orcid.org/0009-0006-5816-4771">orcid</a> · <a href="mailto:apps@birnayt.com">apps@birnayt.com</a></samp>
 </p>
 
 <p align="left">
@@ -41,8 +41,8 @@ Recent merged pull requests:
 ### Writing
 
 <!-- WRITING:START -->
-- <samp>2026-12-23</samp> · [What does a single-gene baseline reveal about immunotherapy signatures?](https://birnayt.com/en/posts/single-cell-immunotherapy-benchmark/)
-- <samp>2026-12-23</samp> · [Small numerical edge cases, real upstream fixes](https://birnayt.com/en/posts/numerical-edge-cases/)
+- <samp>2026-12-23</samp> · [Four numerical bugs hiding in fast math and scientific code](https://birnayt.com/en/posts/numerical-edge-cases/)
+- <samp>2026-12-23</samp> · [What a single-gene baseline reveals across 1.5M single cells](https://birnayt.com/en/posts/single-cell-immunotherapy-benchmark/)
 <!-- WRITING:END -->
 
 <samp><a href="https://birnayt.com/en/">All posts →</a> · <a href="https://birnayt.com/en/feed.xml">RSS</a></samp>
@@ -51,8 +51,5 @@ Recent merged pull requests:
 
 ### Elsewhere & contact
 
-- Professional: [LinkedIn](https://www.linkedin.com/in/lucasfrodriguesb/)
+- Professional: [LinkedIn](https://www.linkedin.com/in/lucasfrodriguesb/) · [apps@birnayt.com](mailto:apps@birnayt.com)
 - Research: [ORCID](https://orcid.org/0009-0006-5816-4771) · [Zenodo](https://doi.org/10.5281/zenodo.25548308) · [research@birnayt.com](mailto:research@birnayt.com)
-- Support: share or reproduce the research, report an issue, or contribute to the open-source projects.
-
-<sub>Profile design and structure inspired by <a href="https://github.com/mizorewww">mizorewww</a> and <a href="https://mizore.blog/en/about/">his blog</a>.</sub>
