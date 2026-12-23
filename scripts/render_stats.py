@@ -25,6 +25,12 @@ GITHUB_USER = "birnayt"
 QUERY = f"is:pr is:public is:merged author:{GITHUB_USER} -user:{GITHUB_USER}"
 FEED_EN_URL = "https://birnayt.com/en/feed.xml"
 TOP_CONTRIBS_COUNT = 3
+# Deliberate editorial selection. Each card is backed by an actual public merged PR.
+FEATURED = (
+    ("Lokathor/wide", 417, "Correct subnormal logarithms across six SIMD backends."),
+    ("bitshifter/glam-rs", 928, "Prevent overflow and underflow in vector angle calculations."),
+    ("openevidence/isocline", 6, "Exclude saturated rows from residual kurtosis and its reference."),
+)
 RECENT_PRS_COUNT = 6
 MAX_POSTS = 6
 
@@ -99,7 +105,7 @@ def query_merged_prs() -> list[dict]:
                     "number": x["number"],
                     "title": (x.get("title") or "").strip(),
                     "url": x["html_url"],
-                    "merged_at": merged_at[:10],
+                    "merged_at": merged_at,
                 }
             )
         if len(results) >= body["total_count"]:
@@ -171,76 +177,47 @@ def select_top_repos(rows: list[dict], meta: dict[str, dict], limit: int = TOP_C
         by_repo[r["repo"]].append(r)
 
     ranked = []
-    for repo, prs in by_repo.items():
+    for repo, number, description in FEATURED:
+        prs = by_repo.get(repo, [])
+        selected = next((pr for pr in prs if pr["number"] == number), None)
+        if selected is None or repo not in meta:
+            raise RuntimeError(f"Featured public merged PR missing from snapshot: {repo} #{number}")
         m = meta[repo]
-        if m.get("archived"):
-            continue
-        prs_sorted = sorted(prs, key=lambda x: (x["merged_at"], x["number"]), reverse=True)
-        latest = prs_sorted[0]
-        ranked.append(
-            {
-                "repo": repo,
-                "stars": m["stars"],
-                "forks": m["forks"],
-                "language": m.get("language") or "Other",
-                "description": m.get("description") or latest["title"],
-                "merged_pr_count": len(prs),
-                "latest_merged_at": latest["merged_at"],
-                "latest_pr_url": latest["url"],
-                "latest_pr_number": latest["number"],
-                "latest_pr_title": latest["title"],
-                "prs_url": f"https://github.com/{repo}/pulls?q=is%3Apr+author%3A{GITHUB_USER}+is%3Amerged",
-            }
-        )
-
-    ranked.sort(key=lambda d: (d["stars"], d["merged_pr_count"], d["latest_merged_at"]), reverse=True)
+        latest = max(prs, key=lambda x: (x["merged_at"], x["number"]))
+        ranked.append({
+            "repo": repo,
+            "stars": m["stars"],
+            "forks": m["forks"],
+            "language": m.get("language") or "Other",
+            "description": description,
+            "merged_pr_count": len(prs),
+            "latest_merged_at": latest["merged_at"],
+            "latest_pr_url": latest["url"],
+            "latest_pr_number": latest["number"],
+            "latest_pr_title": latest["title"],
+            "featured_pr_number": number,
+            "featured_pr_url": selected["url"],
+            "featured_pr_title": selected["title"],
+            "prs_url": f"https://github.com/{repo}/pulls?q=is%3Apr+author%3A{GITHUB_USER}+is%3Amerged",
+        })
     return ranked[:limit]
 
 
 def select_featured_prs(rows: list[dict], meta: dict[str, dict], limit: int = RECENT_PRS_COUNT) -> list[dict]:
-    """Pick a balanced list of high-signal + freshest merged upstream PRs (max 1 per repo)."""
+    """Most recently merged public PR per repository, ordered by exact merge time."""
     by_repo: dict[str, list[dict]] = collections.defaultdict(list)
     for r in rows:
         by_repo[r["repo"]].append(r)
-
-    per_repo_latest = []
+    recent = []
     for repo, prs in by_repo.items():
-        m = meta[repo]
-        if m.get("archived"):
-            continue
-        prs_sorted = sorted(prs, key=lambda x: (x["merged_at"], x["number"]), reverse=True)
-        latest = prs_sorted[0]
-        per_repo_latest.append(
-            {
-                "repo": repo,
-                "short_repo": repo.split("/", 1)[1],
-                "number": latest["number"],
-                "title": latest["title"],
-                "url": latest["url"],
-                "merged_at": latest["merged_at"],
-                "stars": m["stars"],
-                "repo_prs": len(prs),
-            }
-        )
-
-    # First guarantee the top 4 starred repos appear, then fill remaining slots with freshest recent merges.
-    by_stars = sorted(per_repo_latest, key=lambda d: (d["stars"], d["merged_at"]), reverse=True)
-    chosen: list[dict] = []
-    seen: set[str] = set()
-    for item in by_stars[:4]:
-        chosen.append(item)
-        seen.add(item["repo"])
-
-    by_recent = sorted(per_repo_latest, key=lambda d: (d["merged_at"], d["stars"]), reverse=True)
-    for item in by_recent:
-        if len(chosen) >= limit:
-            break
-        if item["repo"] not in seen:
-            chosen.append(item)
-            seen.add(item["repo"])
-
-    chosen.sort(key=lambda d: (d["stars"] >= 100, d["stars"], d["merged_at"]), reverse=True)
-    return chosen[:limit]
+        latest = max(prs, key=lambda x: (x["merged_at"], x["number"]))
+        recent.append({
+            **latest,
+            "short_repo": repo.split("/", 1)[1],
+            "stars": meta[repo]["stars"],
+            "repo_prs": len(prs),
+        })
+    return sorted(recent, key=lambda x: (x["merged_at"], x["repo"], x["number"]), reverse=True)[:limit]
 
 
 def fetch_recent_posts() -> list[dict] | None:
@@ -293,7 +270,7 @@ def render_svgs(rows: list[dict], meta: dict[str, dict], top_repos: list[dict], 
         metrics = [
             ("Merged public PRs", str(len(rows))),
             ("External repositories", str(len(counts))),
-            ("Upstream repo stars", compact(upstream_stars)),
+            ("Stars of upstream repos", compact(upstream_stars)),
         ]
         for idx, (label, val) in enumerate(metrics):
             y = 65 + idx * 34
@@ -304,18 +281,21 @@ def render_svgs(rows: list[dict], meta: dict[str, dict], top_repos: list[dict], 
                     txt(272, y, val, 16, accent, 650),
                 ]
             )
-        left.append(txt(22, 179, "Auto-synced • " + date, 11, muted, 400, True))
+        left.append(txt(22, 179, "Upstream stars, not personal • " + date, 10, muted, 400, True))
         (ASSETS / f"stats-blue-{mode}.svg").write_text(
             svg(354, 192, p, left, f"{len(rows)} merged public PRs across {len(counts)} external repositories"),
             encoding="utf-8",
         )
 
         right = [
-            txt(22, 31, "Contribution languages", 19, accent, 650),
-            txt(22, 54, "Primary languages of merged PR repositories", 12, muted),
+            txt(22, 31, "Upstream repo languages", 19, accent, 650),
+            txt(22, 54, "PR counts by repo primary language", 12, muted),
         ]
-        cats = langs.most_common(6)
-        total = sum(v for _, v in cats)
+        cats = langs.most_common()
+        if len(cats) > 6:
+            cats = [(name, count) for name, count in cats if name != "Other"]
+            cats = cats[:5] + [("Other", len(rows) - sum(v for _, v in cats[:5]))]
+        total = len(rows)
         x = 22.0
         for lang, n in cats:
             w = 310.0 * n / total
@@ -346,16 +326,15 @@ def render_svgs(rows: list[dict], meta: dict[str, dict], top_repos: list[dict], 
             body = [
                 f'<rect x="22" y="21" width="21" height="24" rx="3" fill="none" stroke="{accent}" stroke-width="1.5"/>'
                 f'<path d="M29 22v18m-6-3h19" stroke="{accent}" stroke-width="1.1"/>',
-                txt(54, 39, item["repo"], 18, accent, 650),
+                txt(54, 39, f"{item['repo']} #{item['featured_pr_number']}", 18, accent, 650),
                 txt(22, 67, desc, 14, fg, 400),
                 f'<circle cx="29" cy="93" r="6" fill="{COLORS.get(lang, COLORS["Other"])}"/>',
                 txt(42, 98, lang, 13, muted, 500),
-                txt(150, 98, "★ " + compact(item["stars"]), 13, muted, 500),
-                txt(252, 98, "Forks " + compact(item["forks"]), 13, muted, 500),
-                txt(391, 98, pr_label, 13, accent, 650),
+                txt(150, 98, "Merged fix", 13, accent, 650),
+                txt(252, 98, pr_label + " in repo", 13, muted, 500),
             ]
             (ASSETS / f"contrib-{idx}-{mode}.svg").write_text(
-                svg(738, 118, p, body, f"{item['repo']}: {pr_label}"),
+                svg(738, 118, p, body, f"{item['repo']} #{item['featured_pr_number']}: {item['description']}"),
                 encoding="utf-8",
             )
 
@@ -373,19 +352,18 @@ def update_readme(top_repos: list[dict], featured_prs: list[dict], posts: list[d
 
     contrib_lines = []
     for idx, item in enumerate(top_repos, 1):
-        pr_word = "PR" if item["merged_pr_count"] == 1 else "PRs"
-        alt = esc(f"{item['repo']} ({item['merged_pr_count']} merged {pr_word})")
+        alt = esc(f"{item['repo']} #{item['featured_pr_number']}: {item['description']}")
         contrib_lines.append(
-            f'<p align="left"><a href="{item["prs_url"]}">'
+            f'<p align="left"><a href="{item["featured_pr_url"]}">'
             f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-{idx}-dark.svg">'
             f'<img width="640" align="center" alt="{alt}" src="./assets/contrib-{idx}-light.svg"></picture></a></p>'
         )
     content = replace_block(content, "CONTRIBUTIONS", "\n".join(contrib_lines))
 
-    pr_lines = ["| Project | Pull request |", "| :--- | :--- |"]
+    pr_lines = ["| Project | Pull request | Merged (UTC) |", "| :--- | :--- | :--- |"]
     for pr in featured_prs:
-        title = truncate(pr["title"], 88).replace("|", "\\|")
-        pr_lines.append(f'| [{pr["short_repo"]} #{pr["number"]}]({pr["url"]}) | {title} |')
+        title = truncate(pr["title"], 88).replace("|", "\\|").replace("—", ":").replace("–", "-").replace(";", ",")
+        pr_lines.append(f'| [{pr["short_repo"]} #{pr["number"]}]({pr["url"]}) | {title} | {pr["merged_at"][:10]} |')
     content = replace_block(content, "RECENT_PRS", "\n".join(pr_lines))
 
     if posts:
@@ -416,6 +394,7 @@ def main() -> None:
         **summary,
         "top_repos": select_top_repos(rows, meta, 6),
         "featured_prs": featured_prs,
+        "recent_prs": featured_prs,
     }
     (DATA_DIR / "contributions.json").write_text(
         json.dumps(payload, indent=2, ensure_ascii=False) + "\n",

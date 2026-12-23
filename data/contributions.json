@@ -2,7 +2,7 @@
   "updated_at": "2026-12-23",
   "merged_pr_count": 113,
   "repo_count": 27,
-  "upstream_stars": 10866,
+  "upstream_stars": 10873,
   "languages": [
     {
       "name": "Python",
@@ -27,144 +27,176 @@
   ],
   "top_repos": [
     {
-      "repo": "storytold/figcraft",
-      "stars": 6205,
-      "forks": 2159,
-      "language": "Rust",
-      "description": "FigCraft: interface design and prototyping; an open-source, clean-room reimplementation of collaborative design workflows in pure Rust",
-      "merged_pr_count": 1,
-      "latest_merged_at": "2026-12-05",
-      "latest_pr_url": "https://github.com/storytold/figcraft/pull/3056",
-      "latest_pr_number": 3056,
-      "latest_pr_title": "format(penpot): preserve verticalAlign, paragraph textAlign, and dominant font style",
-      "prs_url": "https://github.com/storytold/figcraft/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"
-    },
-    {
-      "repo": "bitshifter/glam-rs",
-      "stars": 2116,
-      "forks": 214,
-      "language": "Rust",
-      "description": "A simple and fast linear algebra library for games and graphics",
-      "merged_pr_count": 2,
-      "latest_merged_at": "2026-12-19",
-      "latest_pr_url": "https://github.com/bitshifter/glam-rs/pull/928",
-      "latest_pr_number": 928,
-      "latest_pr_title": "fix(vec): avoid underflow and overflow in angle_between and angle_to",
-      "prs_url": "https://github.com/bitshifter/glam-rs/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"
-    },
-    {
-      "repo": "maddada/Ghostex",
-      "stars": 1918,
-      "forks": 159,
-      "language": "Rust",
-      "description": "The Best Native Agents Workspace. Fully Rust & GPUI based. Mobile apps. 20+ agents. Native Ghostty.",
-      "merged_pr_count": 2,
-      "latest_merged_at": "2026-12-09",
-      "latest_pr_url": "https://github.com/maddada/Ghostex/pull/1444",
-      "latest_pr_number": 1444,
-      "latest_pr_title": "fix(chat): render plain local file URI images",
-      "prs_url": "https://github.com/maddada/Ghostex/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"
-    },
-    {
       "repo": "Lokathor/wide",
       "stars": 570,
       "forks": 64,
       "language": "Rust",
-      "description": "A crate to help you go wide. By which I mean use SIMD stuff.",
+      "description": "Correct subnormal logarithms across six SIMD backends.",
       "merged_pr_count": 2,
-      "latest_merged_at": "2026-12-23",
+      "latest_merged_at": "2026-12-23T11:47:19Z",
       "latest_pr_url": "https://github.com/Lokathor/wide/pull/417",
       "latest_pr_number": 417,
       "latest_pr_title": "Fix subnormal handling in ln, log2, and log10",
+      "featured_pr_number": 417,
+      "featured_pr_url": "https://github.com/Lokathor/wide/pull/417",
+      "featured_pr_title": "Fix subnormal handling in ln, log2, and log10",
       "prs_url": "https://github.com/Lokathor/wide/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"
     },
     {
-      "repo": "openevidence/meridian",
-      "stars": 21,
-      "forks": 5,
-      "language": "Python",
-      "description": "Prevent overflow and directional ranking loss on extreme finite OOD transform() queries",
+      "repo": "bitshifter/glam-rs",
+      "stars": 2116,
+      "forks": 215,
+      "language": "Rust",
+      "description": "Prevent overflow and underflow in vector angle calculations.",
       "merged_pr_count": 2,
-      "latest_merged_at": "2026-12-18",
-      "latest_pr_url": "https://github.com/openevidence/meridian/pull/7",
-      "latest_pr_number": 7,
-      "latest_pr_title": "Prevent overflow and directional ranking loss on extreme finite OOD transform() queries",
-      "prs_url": "https://github.com/openevidence/meridian/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"
+      "latest_merged_at": "2026-12-19T07:55:56Z",
+      "latest_pr_url": "https://github.com/bitshifter/glam-rs/pull/928",
+      "latest_pr_number": 928,
+      "latest_pr_title": "fix(vec): avoid underflow and overflow in angle_between and angle_to",
+      "featured_pr_number": 928,
+      "featured_pr_url": "https://github.com/bitshifter/glam-rs/pull/928",
+      "featured_pr_title": "fix(vec): avoid underflow and overflow in angle_between and angle_to",
+      "prs_url": "https://github.com/bitshifter/glam-rs/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"
     },
     {
-      "repo": "openevidence/nomos",
-      "stars": 6,
+      "repo": "openevidence/isocline",
+      "stars": 0,
       "forks": 3,
       "language": "Python",
-      "description": "nomos: Causal gene regulatory network reconstruction, context-aware regulons, and nonlinear perturbation modeling.",
-      "merged_pr_count": 1,
-      "latest_merged_at": "2026-12-17",
-      "latest_pr_url": "https://github.com/openevidence/nomos/pull/3",
-      "latest_pr_number": 3,
-      "latest_pr_title": "Fix batch_key/donor_key consistency in exposure shrinkage, cyclic flow, epistasis cloud, and single-batch Mirror e-BH",
-      "prs_url": "https://github.com/openevidence/nomos/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"
+      "description": "Exclude saturated rows from residual kurtosis and its reference.",
+      "merged_pr_count": 3,
+      "latest_merged_at": "2026-12-19T16:51:41Z",
+      "latest_pr_url": "https://github.com/openevidence/isocline/pull/6",
+      "latest_pr_number": 6,
+      "latest_pr_title": "Exclude saturated rows from residual kurtosis",
+      "featured_pr_number": 6,
+      "featured_pr_url": "https://github.com/openevidence/isocline/pull/6",
+      "featured_pr_title": "Exclude saturated rows from residual kurtosis",
+      "prs_url": "https://github.com/openevidence/isocline/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"
     }
   ],
   "featured_prs": [
     {
-      "repo": "storytold/figcraft",
-      "short_repo": "figcraft",
-      "number": 3056,
-      "title": "format(penpot): preserve verticalAlign, paragraph textAlign, and dominant font style",
-      "url": "https://github.com/storytold/figcraft/pull/3056",
-      "merged_at": "2026-12-05",
-      "stars": 6205,
-      "repo_prs": 1
-    },
-    {
-      "repo": "bitshifter/glam-rs",
-      "short_repo": "glam-rs",
-      "number": 928,
-      "title": "fix(vec): avoid underflow and overflow in angle_between and angle_to",
-      "url": "https://github.com/bitshifter/glam-rs/pull/928",
-      "merged_at": "2026-12-19",
-      "stars": 2116,
-      "repo_prs": 2
-    },
-    {
-      "repo": "maddada/Ghostex",
-      "short_repo": "Ghostex",
-      "number": 1444,
-      "title": "fix(chat): render plain local file URI images",
-      "url": "https://github.com/maddada/Ghostex/pull/1444",
-      "merged_at": "2026-12-09",
-      "stars": 1918,
-      "repo_prs": 2
-    },
-    {
       "repo": "Lokathor/wide",
-      "short_repo": "wide",
       "number": 417,
       "title": "Fix subnormal handling in ln, log2, and log10",
       "url": "https://github.com/Lokathor/wide/pull/417",
-      "merged_at": "2026-12-23",
+      "merged_at": "2026-12-23T11:47:19Z",
+      "short_repo": "wide",
       "stars": 570,
       "repo_prs": 2
     },
     {
       "repo": "openevidence/fulcrum",
-      "short_repo": "fulcrum",
       "number": 13,
       "title": "Avoid RuntimeWarning on zero-support leaves in compute_heat_trace_weights",
       "url": "https://github.com/openevidence/fulcrum/pull/13",
-      "merged_at": "2026-12-22",
+      "merged_at": "2026-12-22T16:55:07Z",
+      "short_repo": "fulcrum",
       "stars": 3,
       "repo_prs": 3
     },
     {
+      "repo": "openevidence/panbiota",
+      "number": 11,
+      "title": "Forward sample_key in pb.pp and block in pb.de",
+      "url": "https://github.com/openevidence/panbiota/pull/11",
+      "merged_at": "2026-12-22T11:26:13Z",
+      "short_repo": "panbiota",
+      "stars": 2,
+      "repo_prs": 5
+    },
+    {
       "repo": "openevidence/orrery",
+      "number": 5,
+      "title": "fix(analysis): use scale-free Welch df, centered variance, and zero-variance handling in markers()",
+      "url": "https://github.com/openevidence/orrery/pull/5",
+      "merged_at": "2026-12-22T01:15:24Z",
       "short_repo": "orrery",
-      "number": 10,
-      "title": "fix(server): close mmap descriptors cleanly on shutdown and publish aligned cache atomically",
-      "url": "https://github.com/openevidence/orrery/pull/10",
-      "merged_at": "2026-12-22",
       "stars": 2,
       "repo_prs": 7
+    },
+    {
+      "repo": "openevidence/solvus",
+      "number": 11,
+      "title": "Optimize _profile_sigma_seg_alphas via total-CN collapse and 64-segment chunks",
+      "url": "https://github.com/openevidence/solvus/pull/11",
+      "merged_at": "2026-12-21T16:59:16Z",
+      "short_repo": "solvus",
+      "stars": 0,
+      "repo_prs": 6
+    },
+    {
+      "repo": "openevidence/cupella",
+      "number": 15,
+      "title": "fix(design): reject float and bool Categorical run_id categories",
+      "url": "https://github.com/openevidence/cupella/pull/15",
+      "merged_at": "2026-12-21T11:02:33Z",
+      "short_repo": "cupella",
+      "stars": 0,
+      "repo_prs": 10
+    }
+  ],
+  "recent_prs": [
+    {
+      "repo": "Lokathor/wide",
+      "number": 417,
+      "title": "Fix subnormal handling in ln, log2, and log10",
+      "url": "https://github.com/Lokathor/wide/pull/417",
+      "merged_at": "2026-12-23T11:47:19Z",
+      "short_repo": "wide",
+      "stars": 570,
+      "repo_prs": 2
+    },
+    {
+      "repo": "openevidence/fulcrum",
+      "number": 13,
+      "title": "Avoid RuntimeWarning on zero-support leaves in compute_heat_trace_weights",
+      "url": "https://github.com/openevidence/fulcrum/pull/13",
+      "merged_at": "2026-12-22T16:55:07Z",
+      "short_repo": "fulcrum",
+      "stars": 3,
+      "repo_prs": 3
+    },
+    {
+      "repo": "openevidence/panbiota",
+      "number": 11,
+      "title": "Forward sample_key in pb.pp and block in pb.de",
+      "url": "https://github.com/openevidence/panbiota/pull/11",
+      "merged_at": "2026-12-22T11:26:13Z",
+      "short_repo": "panbiota",
+      "stars": 2,
+      "repo_prs": 5
+    },
+    {
+      "repo": "openevidence/orrery",
+      "number": 5,
+      "title": "fix(analysis): use scale-free Welch df, centered variance, and zero-variance handling in markers()",
+      "url": "https://github.com/openevidence/orrery/pull/5",
+      "merged_at": "2026-12-22T01:15:24Z",
+      "short_repo": "orrery",
+      "stars": 2,
+      "repo_prs": 7
+    },
+    {
+      "repo": "openevidence/solvus",
+      "number": 11,
+      "title": "Optimize _profile_sigma_seg_alphas via total-CN collapse and 64-segment chunks",
+      "url": "https://github.com/openevidence/solvus/pull/11",
+      "merged_at": "2026-12-21T16:59:16Z",
+      "short_repo": "solvus",
+      "stars": 0,
+      "repo_prs": 6
+    },
+    {
+      "repo": "openevidence/cupella",
+      "number": 15,
+      "title": "fix(design): reject float and bool Categorical run_id categories",
+      "url": "https://github.com/openevidence/cupella/pull/15",
+      "merged_at": "2026-12-21T11:02:33Z",
+      "short_repo": "cupella",
+      "stars": 0,
+      "repo_prs": 10
     }
   ]
 }

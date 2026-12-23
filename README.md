@@ -7,33 +7,45 @@ Software engineer in Dublin. Building apps, tools, and contributing to open sour
 </p>
 
 <p align="left">
-  <a href="https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic+-user%3Abirnayt&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stats-blue-dark.svg"><img align="center" height="168" alt="Public open-source contribution statistics" src="./assets/stats-blue-light.svg"></picture></a>&nbsp;&nbsp;<a href="https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic+-user%3Abirnayt&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg"><img align="center" height="168" alt="Primary languages of merged PR repositories" src="./assets/languages-light.svg"></picture></a>
+  <a href="https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic+-user%3Abirnayt&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stats-blue-dark.svg"><img align="center" height="168" alt="Public open-source contribution statistics" src="./assets/stats-blue-light.svg"></picture></a>&nbsp;&nbsp;<a href="https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic+-user%3Abirnayt&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg"><img align="center" height="168" alt="PR counts by upstream repository primary language" src="./assets/languages-light.svg"></picture></a>
 </p>
 
 ### Selected work
 
 - **[Pipa Desk](https://pipadesk.com/)** · Native remote access to macOS from iPhone and iPad.
-- **[IO scRNA LOCO benchmark](https://github.com/birnayt/io-sc-loco-benchmark)** · Reproducible donor-level benchmarking of immunotherapy response signatures across independent public single-cell cohorts. [Research archive](https://doi.org/10.5281/zenodo.25548308).
 
-### Top contributions
+
+### Independent research
+
+Reproducible benchmarks and audits, not clinical recommendations.
+
+- **[IO scRNA LOCO benchmark](https://github.com/birnayt/io-sc-loco-benchmark)** · Donor-level benchmarking of immunotherapy response signatures across independent public single-cell cohorts. [Archive DOI](https://doi.org/10.5281/zenodo.25548308).
+- **[MC38 scRNA IO audit](https://github.com/birnayt/mc38-scrna-io-audit)** · Observational audit of MC38 identity in public single-cell immuno-oncology data. [Archive DOI](https://doi.org/10.5281/zenodo.25575724).
+- **[ERFAD structural audit](https://github.com/birnayt/erfad-structural-audit)** · Computational structural analysis of ERFAD, intended to generate hypotheses, not establish biological mechanisms. [Archive DOI](https://doi.org/10.5281/zenodo.25575661).
+
+IO LOCO and MC38 manuscripts have been submitted to Preprints.org (252368 and 252553). These are submission IDs, not published preprint DOIs.
+
+### Featured contributions
+
+Selected merged fixes for numerical reliability and scientific computing.
 
 <!-- CONTRIBUTIONS:START -->
-<p align="left"><a href="https://github.com/storytold/figcraft/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-1-dark.svg"><img width="640" align="center" alt="storytold/figcraft (1 merged PR)" src="./assets/contrib-1-light.svg"></picture></a></p>
-<p align="left"><a href="https://github.com/bitshifter/glam-rs/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-2-dark.svg"><img width="640" align="center" alt="bitshifter/glam-rs (2 merged PRs)" src="./assets/contrib-2-light.svg"></picture></a></p>
-<p align="left"><a href="https://github.com/maddada/Ghostex/pulls?q=is%3Apr+author%3Abirnayt+is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-3-dark.svg"><img width="640" align="center" alt="maddada/Ghostex (2 merged PRs)" src="./assets/contrib-3-light.svg"></picture></a></p>
+<p align="left"><a href="https://github.com/Lokathor/wide/pull/417"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-1-dark.svg"><img width="640" align="center" alt="Lokathor/wide #417: Correct subnormal logarithms across six SIMD backends." src="./assets/contrib-1-light.svg"></picture></a></p>
+<p align="left"><a href="https://github.com/bitshifter/glam-rs/pull/928"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-2-dark.svg"><img width="640" align="center" alt="bitshifter/glam-rs #928: Prevent overflow and underflow in vector angle calculations." src="./assets/contrib-2-light.svg"></picture></a></p>
+<p align="left"><a href="https://github.com/openevidence/isocline/pull/6"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-3-dark.svg"><img width="640" align="center" alt="openevidence/isocline #6: Exclude saturated rows from residual kurtosis and its reference." src="./assets/contrib-3-light.svg"></picture></a></p>
 <!-- CONTRIBUTIONS:END -->
 
-Recent merged pull requests:
+Most recently merged pull requests (one per repository):
 
 <!-- RECENT_PRS:START -->
-| Project | Pull request |
-| :--- | :--- |
-| [figcraft #3056](https://github.com/storytold/figcraft/pull/3056) | format(penpot): preserve verticalAlign, paragraph textAlign, and dominant font style |
-| [glam-rs #928](https://github.com/bitshifter/glam-rs/pull/928) | fix(vec): avoid underflow and overflow in angle_between and angle_to |
-| [Ghostex #1444](https://github.com/maddada/Ghostex/pull/1444) | fix(chat): render plain local file URI images |
-| [wide #417](https://github.com/Lokathor/wide/pull/417) | Fix subnormal handling in ln, log2, and log10 |
-| [fulcrum #13](https://github.com/openevidence/fulcrum/pull/13) | Avoid RuntimeWarning on zero-support leaves in compute_heat_trace_weights |
-| [orrery #10](https://github.com/openevidence/orrery/pull/10) | fix(server): close mmap descriptors cleanly on shutdown and publish aligned cache atomi… |
+| Project | Pull request | Merged (UTC) |
+| :--- | :--- | :--- |
+| [wide #417](https://github.com/Lokathor/wide/pull/417) | Fix subnormal handling in ln, log2, and log10 | 2026-12-23 |
+| [fulcrum #13](https://github.com/openevidence/fulcrum/pull/13) | Avoid RuntimeWarning on zero-support leaves in compute_heat_trace_weights | 2026-12-22 |
+| [panbiota #11](https://github.com/openevidence/panbiota/pull/11) | Forward sample_key in pb.pp and block in pb.de | 2026-12-22 |
+| [orrery #5](https://github.com/openevidence/orrery/pull/5) | fix(analysis): use scale-free Welch df, centered variance, and zero-variance handling i… | 2026-12-22 |
+| [solvus #11](https://github.com/openevidence/solvus/pull/11) | Optimize _profile_sigma_seg_alphas via total-CN collapse and 64-segment chunks | 2026-12-21 |
+| [cupella #15](https://github.com/openevidence/cupella/pull/15) | fix(design): reject float and bool Categorical run_id categories | 2026-12-21 |
 <!-- RECENT_PRS:END -->
 
 <samp>[All merged public PRs →](https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic+-user%3Abirnayt&type=pullrequests)</samp>
@@ -52,5 +64,5 @@ Recent merged pull requests:
 ### Elsewhere & contact
 
 - Professional: [LinkedIn](https://www.linkedin.com/in/lucasfrodriguesb/) · [apps@birnayt.com](mailto:apps@birnayt.com)
-- Research: [ORCID](https://orcid.org/0009-0006-5816-4771) · [Zenodo](https://doi.org/10.5281/zenodo.25548308) · [research@birnayt.com](mailto:research@birnayt.com)
+- Research: [ORCID](https://orcid.org/0009-0006-5816-4771) · [research@birnayt.com](mailto:research@birnayt.com)
 - Support: [Buy Me a Coffee](https://buymeacoffee.com/birnayt)
