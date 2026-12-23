@@ -53,4 +53,5 @@ Recent merged pull requests:
 
 - Professional: [LinkedIn](https://www.linkedin.com/in/lucasfrodriguesb/) · [apps@birnayt.com](mailto:apps@birnayt.com)
 - Research: [ORCID](https://orcid.org/0009-0006-5816-4771) · [Zenodo](https://doi.org/10.5281/zenodo.25548308) · [research@birnayt.com](mailto:research@birnayt.com)
-- Support: [Buy Me a Coffee](https://buymeacoffee.com/birnayt)
+- PGP: [`B62C 12EB 2220 C24C 92E2 3336 1671 D757 E784 DC62`](https://birnayt.com/pgp.asc)
+- Support: [Buy Me a Coffee](https://buymeacoffee.com/birnayt) · EVM (`ETH / BSC / ARB / POL / BASE`): `0x5c28C63f3A618e7E228A28a6deD50A922Fef731A`
