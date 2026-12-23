@@ -20,11 +20,13 @@ Software engineer in Dublin. Building apps, tools, and contributing to open sour
 
 Reproducible benchmarks and audits, not clinical recommendations.
 
+- **[sc-audit](https://github.com/birnayt/sc-audit)** · MIT Python CLI and 40-cohort clinical single-cell RNA-seq integrity, biological consistency, and AUROC split-leakage audit (2.5M cells across CELLxGENE and GEO). [Archive DOI](https://doi.org/10.5281/zenodo.25582310) · [Write-up](https://birnayt.com/en/posts/sc-audit-40-cohorts/).
+- **[RNase L x HLA-I audit](https://github.com/birnayt/rnasel-hlai-audit)** · Two-stage RNA and HLA-I immunopeptidomics audit of RNase L chimeric junctions across Illumina, Nanopore Direct RNA, and four human MS cohorts (0 validated hits, < 0.044% pooled upper bound). [Archive DOI](https://doi.org/10.5281/zenodo.25582314) · [Write-up](https://birnayt.com/en/posts/rnasel-hlai-proteogenomics-audit/).
 - **[IO scRNA LOCO benchmark](https://github.com/birnayt/io-sc-loco-benchmark)** · Donor-level benchmarking of immunotherapy response signatures across independent public single-cell cohorts. [Archive DOI](https://doi.org/10.5281/zenodo.25548308).
 - **[MC38 scRNA IO audit](https://github.com/birnayt/mc38-scrna-io-audit)** · Observational audit of MC38 identity in public single-cell immuno-oncology data. [Archive DOI](https://doi.org/10.5281/zenodo.25575724).
 - **[ERFAD structural audit](https://github.com/birnayt/erfad-structural-audit)** · Computational structural analysis of ERFAD, intended to generate hypotheses, not establish biological mechanisms. [Archive DOI](https://doi.org/10.5281/zenodo.25575661).
 
-IO LOCO and MC38 manuscripts have been submitted to Preprints.org (252368 and 252553). These are submission IDs, not published preprint DOIs.
+IO LOCO, MC38, sc-audit, and RNase L manuscripts have been submitted to Preprints.org (252368, 252553, 252595, and 252599). These are submission IDs, not published preprint DOIs.
 
 ### Featured contributions
 
@@ -63,6 +65,8 @@ Most recently merged pull requests (one per repository):
 ### Writing
 
 <!-- WRITING:START -->
+- <samp>2026-12-23</samp> · [What broke when I audited 40 public clinical single-cell cohorts (2.5M cells)](https://birnayt.com/en/posts/sc-audit-40-cohorts/)
+- <samp>2026-12-23</samp> · [When the RNA signal replicates 170x, but HLA-I mass spectrometry finds zero: six proteogenomic traps](https://birnayt.com/en/posts/rnasel-hlai-proteogenomics-audit/)
 - <samp>2026-12-23</samp> · [How −17 turns into NaN in a GPU router](https://birnayt.com/en/posts/fpcert-gpu-ir-verifier/)
 - <samp>2026-12-23</samp> · [When the same tumor model isn't the same tumor: a 410,616-cell reproducibility audit](https://birnayt.com/en/posts/mc38-reproducibility-audit/)
 - <samp>2026-12-23</samp> · [Four numerical bugs hiding in fast math and scientific code](https://birnayt.com/en/posts/numerical-edge-cases/)
