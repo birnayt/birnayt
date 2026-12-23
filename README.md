@@ -55,3 +55,4 @@ A few changes merged upstream:
 - Research: [ORCID](https://orcid.org/0009-0006-5816-4771) · [Zenodo](https://doi.org/10.5281/zenodo.25548308) · [research@birnayt.com](mailto:research@birnayt.com)
 - Support: share or reproduce the research, report an issue, or contribute to the open-source projects.
 
+<sub>Profile design and structure inspired by <a href="https://github.com/mizorewww">mizorewww</a> and <a href="https://mizore.blog/en/about/">his blog</a>.</sub>
