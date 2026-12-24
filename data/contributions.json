@@ -2,7 +2,7 @@
   "updated_at": "2026-12-24",
   "merged_pr_count": 113,
   "repo_count": 27,
-  "upstream_stars": 10885,
+  "upstream_stars": 10900,
   "languages": [
     {
       "name": "Python",
@@ -28,7 +28,7 @@
   "top_repos": [
     {
       "repo": "Lokathor/wide",
-      "stars": 571,
+      "stars": 572,
       "forks": 64,
       "language": "Rust",
       "description": "Correct subnormal logarithms across six SIMD backends.",
@@ -83,7 +83,7 @@
       "url": "https://github.com/Lokathor/wide/pull/417",
       "merged_at": "2026-12-23T11:47:19Z",
       "short_repo": "wide",
-      "stars": 571,
+      "stars": 572,
       "repo_prs": 2
     },
     {
@@ -103,7 +103,7 @@
       "url": "https://github.com/openevidence/panbiota/pull/11",
       "merged_at": "2026-12-22T11:26:13Z",
       "short_repo": "panbiota",
-      "stars": 2,
+      "stars": 3,
       "repo_prs": 5
     },
     {
@@ -145,7 +145,7 @@
       "url": "https://github.com/Lokathor/wide/pull/417",
       "merged_at": "2026-12-23T11:47:19Z",
       "short_repo": "wide",
-      "stars": 571,
+      "stars": 572,
       "repo_prs": 2
     },
     {
@@ -165,7 +165,7 @@
       "url": "https://github.com/openevidence/panbiota/pull/11",
       "merged_at": "2026-12-22T11:26:13Z",
       "short_repo": "panbiota",
-      "stars": 2,
+      "stars": 3,
       "repo_prs": 5
     },
     {
