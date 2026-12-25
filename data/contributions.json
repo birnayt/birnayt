@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-25",
   "merged_pr_count": 113,
   "repo_count": 27,
-  "upstream_stars": 10900,
+  "upstream_stars": 10905,
   "languages": [
     {
       "name": "Python",
-      "prs": 57
+      "prs": 52
     },
     {
       "name": "C++",
-      "prs": 36
+      "prs": 41
     },
     {
       "name": "Rust",
