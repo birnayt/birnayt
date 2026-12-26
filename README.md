@@ -20,13 +20,14 @@ Software engineer in Dublin. Building apps, tools, and contributing to open sour
 
 Reproducible benchmarks and audits, not clinical recommendations.
 
+- **[scFM vs CXCL13 LOCO benchmark](https://github.com/birnayt/scfm-io-loco-benchmark)** · Strict inductive donor-level LOCO benchmark of four open-weight single-cell foundation models (`scGPT`, `Geneformer V2`, `TranscriptFormer`; 51M to 368M params) vs single-gene `CXCL13` across 1.25M clinical immunotherapy single cells plus four-regime leakage ablation. [Archive DOI](https://doi.org/10.5281/zenodo.25661831) · [Write-up](https://birnayt.com/en/posts/scfm-vs-cxcl13-loco-benchmark/).
 - **[sc-audit](https://github.com/birnayt/sc-audit)** · MIT Python CLI and 40-cohort clinical single-cell RNA-seq integrity, biological consistency, and AUROC split-leakage audit (2.5M cells across CELLxGENE and GEO). [Archive DOI](https://doi.org/10.5281/zenodo.25582310) · [Write-up](https://birnayt.com/en/posts/sc-audit-40-cohorts/).
 - **[RNase L x HLA-I audit](https://github.com/birnayt/rnasel-hlai-audit)** · Two-stage RNA and HLA-I immunopeptidomics audit of RNase L chimeric junctions across Illumina, Nanopore Direct RNA, and four human MS cohorts (0 validated hits, < 0.044% pooled upper bound). [Archive DOI](https://doi.org/10.5281/zenodo.25582314) · [Write-up](https://birnayt.com/en/posts/rnasel-hlai-proteogenomics-audit/).
 - **[IO scRNA LOCO benchmark](https://github.com/birnayt/io-sc-loco-benchmark)** · Donor-level benchmarking of immunotherapy response signatures across independent public single-cell cohorts. [Archive DOI](https://doi.org/10.5281/zenodo.25548308).
 - **[MC38 scRNA IO audit](https://github.com/birnayt/mc38-scrna-io-audit)** · Observational audit of MC38 identity in public single-cell immuno-oncology data. [Archive DOI](https://doi.org/10.5281/zenodo.25575724).
 - **[ERFAD structural audit](https://github.com/birnayt/erfad-structural-audit)** · Computational structural analysis of ERFAD, intended to generate hypotheses, not establish biological mechanisms. [Archive DOI](https://doi.org/10.5281/zenodo.25575661).
 
-All five archives carry permanent Zenodo DOIs linked on ORCID; they are open research archives, not peer-reviewed journal publications.
+All six archives carry permanent Zenodo DOIs; they are open research archives, not peer-reviewed journal publications.
 
 ### Featured contributions
 
@@ -65,6 +66,7 @@ Most recently merged pull requests (one per repository):
 ### Writing
 
 <!-- WRITING:START -->
+- <samp>2026-12-26</samp> · [Four single-cell foundation models (51M to 368M params) vs one gene (CXCL13) under strict LOCO](https://birnayt.com/en/posts/scfm-vs-cxcl13-loco-benchmark/)
 - <samp>2026-12-23</samp> · [What broke when I audited 40 public clinical single-cell cohorts (2.5M cells)](https://birnayt.com/en/posts/sc-audit-40-cohorts/)
 - <samp>2026-12-23</samp> · [When the RNA signal replicates 170x, but HLA-I mass spectrometry finds zero: six proteogenomic traps](https://birnayt.com/en/posts/rnasel-hlai-proteogenomics-audit/)
 - <samp>2026-12-23</samp> · [How −17 turns into NaN in a GPU router](https://birnayt.com/en/posts/fpcert-gpu-ir-verifier/)
