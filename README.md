@@ -26,7 +26,7 @@ Reproducible benchmarks and audits, not clinical recommendations.
 - **[MC38 scRNA IO audit](https://github.com/birnayt/mc38-scrna-io-audit)** · Observational audit of MC38 identity in public single-cell immuno-oncology data. [Archive DOI](https://doi.org/10.5281/zenodo.25575724).
 - **[ERFAD structural audit](https://github.com/birnayt/erfad-structural-audit)** · Computational structural analysis of ERFAD, intended to generate hypotheses, not establish biological mechanisms. [Archive DOI](https://doi.org/10.5281/zenodo.25575661).
 
-IO LOCO, MC38, sc-audit, and RNase L manuscripts have been submitted to Preprints.org (252368, 252553, 252595, and 252599). These are submission IDs, not published preprint DOIs.
+All five archives carry permanent Zenodo DOIs linked on ORCID; they are open research archives, not peer-reviewed journal publications.
 
 ### Featured contributions
 
