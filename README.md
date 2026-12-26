@@ -72,7 +72,6 @@ Most recently merged pull requests (one per repository):
 - <samp>2026-12-23</samp> · [How −17 turns into NaN in a GPU router](https://birnayt.com/en/posts/fpcert-gpu-ir-verifier/)
 - <samp>2026-12-23</samp> · [When the same tumor model isn't the same tumor: a 410,616-cell reproducibility audit](https://birnayt.com/en/posts/mc38-reproducibility-audit/)
 - <samp>2026-12-23</samp> · [Four numerical bugs hiding in fast math and scientific code](https://birnayt.com/en/posts/numerical-edge-cases/)
-- <samp>2026-12-23</samp> · [What a single-gene baseline reveals across 1.5M single cells](https://birnayt.com/en/posts/single-cell-immunotherapy-benchmark/)
 <!-- WRITING:END -->
 
 <samp><a href="https://birnayt.com/en/">All posts →</a> · <a href="https://birnayt.com/en/feed.xml">RSS</a></samp>
