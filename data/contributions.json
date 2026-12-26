@@ -2,11 +2,11 @@
   "updated_at": "2026-12-26",
   "merged_pr_count": 113,
   "repo_count": 27,
-  "upstream_stars": 10933,
+  "upstream_stars": 10938,
   "languages": [
     {
       "name": "Python",
-      "prs": 61
+      "prs": 62
     },
     {
       "name": "C++",
@@ -23,10 +23,6 @@
     {
       "name": "TypeScript",
       "prs": 6
-    },
-    {
-      "name": "Assembly",
-      "prs": 1
     }
   ],
   "top_repos": [
