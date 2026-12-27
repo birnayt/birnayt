@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-27",
   "merged_pr_count": 113,
   "repo_count": 27,
-  "upstream_stars": 10942,
+  "upstream_stars": 10954,
   "languages": [
     {
       "name": "Python",
@@ -44,7 +44,7 @@
     },
     {
       "repo": "bitshifter/glam-rs",
-      "stars": 2118,
+      "stars": 2120,
       "forks": 216,
       "language": "Rust",
       "description": "Prevent overflow and underflow in vector angle calculations.",
@@ -61,7 +61,7 @@
     {
       "repo": "openevidence/isocline",
       "stars": 0,
-      "forks": 3,
+      "forks": 4,
       "language": "Python",
       "description": "Exclude saturated rows from residual kurtosis and its reference.",
       "merged_pr_count": 3,
