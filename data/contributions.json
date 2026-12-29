@@ -2,7 +2,7 @@
   "updated_at": "2026-12-29",
   "merged_pr_count": 113,
   "repo_count": 27,
-  "upstream_stars": 11071,
+  "upstream_stars": 11097,
   "languages": [
     {
       "name": "Python",
@@ -44,8 +44,8 @@
     },
     {
       "repo": "bitshifter/glam-rs",
-      "stars": 2122,
-      "forks": 216,
+      "stars": 2123,
+      "forks": 215,
       "language": "Rust",
       "description": "Prevent overflow and underflow in vector angle calculations.",
       "merged_pr_count": 2,
@@ -103,7 +103,7 @@
       "url": "https://github.com/openevidence/panbiota/pull/11",
       "merged_at": "2026-12-22T11:26:13Z",
       "short_repo": "panbiota",
-      "stars": 27,
+      "stars": 28,
       "repo_prs": 5
     },
     {
@@ -165,7 +165,7 @@
       "url": "https://github.com/openevidence/panbiota/pull/11",
       "merged_at": "2026-12-22T11:26:13Z",
       "short_repo": "panbiota",
-      "stars": 27,
+      "stars": 28,
       "repo_prs": 5
     },
     {
