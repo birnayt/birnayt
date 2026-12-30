@@ -1,16 +1,16 @@
 {
   "updated_at": "2026-12-30",
-  "merged_pr_count": 113,
-  "repo_count": 27,
-  "upstream_stars": 11121,
+  "merged_pr_count": 114,
+  "repo_count": 28,
+  "upstream_stars": 11530,
   "languages": [
     {
       "name": "Python",
-      "prs": 58
+      "prs": 64
     },
     {
       "name": "C++",
-      "prs": 35
+      "prs": 30
     },
     {
       "name": "Rust",
@@ -28,8 +28,8 @@
   "top_repos": [
     {
       "repo": "Lokathor/wide",
-      "stars": 578,
-      "forks": 65,
+      "stars": 579,
+      "forks": 66,
       "language": "Rust",
       "description": "Correct subnormal logarithms across six SIMD backends.",
       "merged_pr_count": 2,
@@ -61,7 +61,7 @@
     {
       "repo": "openevidence/isocline",
       "stars": 0,
-      "forks": 3,
+      "forks": 4,
       "language": "Python",
       "description": "Exclude saturated rows from residual kurtosis and its reference.",
       "merged_pr_count": 3,
@@ -77,13 +77,23 @@
   ],
   "featured_prs": [
     {
+      "repo": "microsoft/onnxruntime",
+      "number": 34591,
+      "title": "[MLAS] Clamp MlasTanhKernel FP32 output to [-1.0f, 1.0f] (NaN-preserving)",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34591",
+      "merged_at": "2026-12-30T07:13:48Z",
+      "short_repo": "onnxruntime",
+      "stars": 371,
+      "repo_prs": 1
+    },
+    {
       "repo": "Lokathor/wide",
       "number": 417,
       "title": "Fix subnormal handling in ln, log2, and log10",
       "url": "https://github.com/Lokathor/wide/pull/417",
       "merged_at": "2026-12-23T11:47:19Z",
       "short_repo": "wide",
-      "stars": 578,
+      "stars": 579,
       "repo_prs": 2
     },
     {
@@ -103,7 +113,7 @@
       "url": "https://github.com/openevidence/panbiota/pull/11",
       "merged_at": "2026-12-22T11:26:13Z",
       "short_repo": "panbiota",
-      "stars": 29,
+      "stars": 30,
       "repo_prs": 5
     },
     {
@@ -123,29 +133,29 @@
       "url": "https://github.com/openevidence/solvus/pull/11",
       "merged_at": "2026-12-21T16:59:16Z",
       "short_repo": "solvus",
-      "stars": 2,
+      "stars": 4,
       "repo_prs": 6
-    },
-    {
-      "repo": "openevidence/cupella",
-      "number": 15,
-      "title": "fix(design): reject float and bool Categorical run_id categories",
-      "url": "https://github.com/openevidence/cupella/pull/15",
-      "merged_at": "2026-12-21T11:02:33Z",
-      "short_repo": "cupella",
-      "stars": 0,
-      "repo_prs": 10
     }
   ],
   "recent_prs": [
     {
+      "repo": "microsoft/onnxruntime",
+      "number": 34591,
+      "title": "[MLAS] Clamp MlasTanhKernel FP32 output to [-1.0f, 1.0f] (NaN-preserving)",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34591",
+      "merged_at": "2026-12-30T07:13:48Z",
+      "short_repo": "onnxruntime",
+      "stars": 371,
+      "repo_prs": 1
+    },
+    {
       "repo": "Lokathor/wide",
       "number": 417,
       "title": "Fix subnormal handling in ln, log2, and log10",
       "url": "https://github.com/Lokathor/wide/pull/417",
       "merged_at": "2026-12-23T11:47:19Z",
       "short_repo": "wide",
-      "stars": 578,
+      "stars": 579,
       "repo_prs": 2
     },
     {
@@ -165,7 +175,7 @@
       "url": "https://github.com/openevidence/panbiota/pull/11",
       "merged_at": "2026-12-22T11:26:13Z",
       "short_repo": "panbiota",
-      "stars": 29,
+      "stars": 30,
       "repo_prs": 5
     },
     {
@@ -185,18 +195,8 @@
       "url": "https://github.com/openevidence/solvus/pull/11",
       "merged_at": "2026-12-21T16:59:16Z",
       "short_repo": "solvus",
-      "stars": 2,
+      "stars": 4,
       "repo_prs": 6
-    },
-    {
-      "repo": "openevidence/cupella",
-      "number": 15,
-      "title": "fix(design): reject float and bool Categorical run_id categories",
-      "url": "https://github.com/openevidence/cupella/pull/15",
-      "merged_at": "2026-12-21T11:02:33Z",
-      "short_repo": "cupella",
-      "stars": 0,
-      "repo_prs": 10
     }
   ]
 }

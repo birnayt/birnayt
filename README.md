@@ -53,12 +53,12 @@ Most recently merged pull requests (one per repository):
 <!-- RECENT_PRS:START -->
 | Project | Pull request | Merged (UTC) |
 | :--- | :--- | :--- |
+| [onnxruntime #34591](https://github.com/microsoft/onnxruntime/pull/34591) | [MLAS] Clamp MlasTanhKernel FP32 output to [-1.0f, 1.0f] (NaN-preserving) | 2026-12-30 |
 | [wide #417](https://github.com/Lokathor/wide/pull/417) | Fix subnormal handling in ln, log2, and log10 | 2026-12-23 |
 | [fulcrum #13](https://github.com/openevidence/fulcrum/pull/13) | Avoid RuntimeWarning on zero-support leaves in compute_heat_trace_weights | 2026-12-22 |
 | [panbiota #11](https://github.com/openevidence/panbiota/pull/11) | Forward sample_key in pb.pp and block in pb.de | 2026-12-22 |
 | [orrery #5](https://github.com/openevidence/orrery/pull/5) | fix(analysis): use scale-free Welch df, centered variance, and zero-variance handling i… | 2026-12-22 |
 | [solvus #11](https://github.com/openevidence/solvus/pull/11) | Optimize _profile_sigma_seg_alphas via total-CN collapse and 64-segment chunks | 2026-12-21 |
-| [cupella #15](https://github.com/openevidence/cupella/pull/15) | fix(design): reject float and bool Categorical run_id categories | 2026-12-21 |
 <!-- RECENT_PRS:END -->
 
 <samp>[All merged public PRs →](https://github.com/search?q=author%3Abirnayt+is%3Apr+is%3Amerged+is%3Apublic+-user%3Abirnayt&type=pullrequests)</samp>
