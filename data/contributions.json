@@ -2,15 +2,15 @@
   "updated_at": "2027-01-01",
   "merged_pr_count": 114,
   "repo_count": 28,
-  "upstream_stars": 11594,
+  "upstream_stars": 11617,
   "languages": [
     {
       "name": "Python",
-      "prs": 64
+      "prs": 58
     },
     {
       "name": "C++",
-      "prs": 30
+      "prs": 36
     },
     {
       "name": "Rust",
@@ -83,7 +83,7 @@
       "url": "https://github.com/microsoft/onnxruntime/pull/34591",
       "merged_at": "2026-12-30T07:13:48Z",
       "short_repo": "onnxruntime",
-      "stars": 390,
+      "stars": 398,
       "repo_prs": 1
     },
     {
@@ -113,7 +113,7 @@
       "url": "https://github.com/openevidence/panbiota/pull/11",
       "merged_at": "2026-12-22T11:26:13Z",
       "short_repo": "panbiota",
-      "stars": 37,
+      "stars": 39,
       "repo_prs": 5
     },
     {
@@ -145,7 +145,7 @@
       "url": "https://github.com/microsoft/onnxruntime/pull/34591",
       "merged_at": "2026-12-30T07:13:48Z",
       "short_repo": "onnxruntime",
-      "stars": 390,
+      "stars": 398,
       "repo_prs": 1
     },
     {
@@ -175,7 +175,7 @@
       "url": "https://github.com/openevidence/panbiota/pull/11",
       "merged_at": "2026-12-22T11:26:13Z",
       "short_repo": "panbiota",
-      "stars": 37,
+      "stars": 39,
       "repo_prs": 5
     },
     {
